@@ -447,9 +447,9 @@
         core: this.core,
         susSummary: this.#susSummary,
         onNotify: (m, k) => this.#showToast(m, k),
-        onSubmit: async ({ role, answers }) => {
+        onSubmit: async (payload) => {
           try {
-            const res = await this.adapter.submitSusResponse({ role, answers, clientToken: this.#clientToken });
+            const res = await this.adapter.submitSusResponse({ ...payload, clientToken: this.#clientToken });
             this.#susSummary = res.summary || this.#susSummary;
             this.#renderSusWidget();
             if (this.#moderatorPin) this.#renderResearchTools();

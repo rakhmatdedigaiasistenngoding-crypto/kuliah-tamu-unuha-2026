@@ -268,8 +268,10 @@
     return segments;
   }
 
+  const SUS_DEVICES = Object.freeze(['Laptop / PC', 'Smartphone', 'Tablet']);
+
   const SUS_ITEMS = Object.freeze([
-    Object.freeze({ id: 1, text: 'Saya rasa saya akan sering menggunakan sistem portal ini.', positive: true }),
+    Object.freeze({ id: 1, text: 'Saya rasa saya akan sering menggunakan portal ini.', positive: true }),
     Object.freeze({ id: 2, text: 'Saya merasa portal ini terlalu rumit padahal seharusnya bisa lebih sederhana.', positive: false }),
     Object.freeze({ id: 3, text: 'Saya merasa portal ini mudah digunakan.', positive: true }),
     Object.freeze({ id: 4, text: 'Saya membutuhkan bantuan orang teknis untuk dapat memakai portal ini.', positive: false }),
@@ -477,9 +479,24 @@
     return dx < 0 ? 'left' : 'right';
   }
 
+  /**
+   * Sanitasi metadata perangkat dan masukan tambahan di luar skor SUS.
+   * @param {{ device?: unknown, contentRating?: unknown, comment?: unknown }} input
+   * @returns {{ device: string, contentRating: number|null, comment: string }}
+   */
+  function sanitizeSusFeedback(input) {
+    const rawDev = String((input && input.device) || '').trim();
+    const device = SUS_DEVICES.includes(rawDev) ? rawDev : SUS_DEVICES[0];
+    const n = Number(input && input.contentRating);
+    const contentRating = input && input.contentRating !== '' && input.contentRating !== null && Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;
+    const comment = String((input && input.comment) || '').trim().replace(/\s+/g, ' ').slice(0, 500);
+    return { device, contentRating, comment };
+  }
+
   const Core = Object.freeze({
     MAX_QUESTION_LENGTH,
     MAX_OTHER_TEXT_LENGTH,
+    SUS_DEVICES,
     SUS_ITEMS,
     escapeHtml,
     splitHighlightSegments,
@@ -494,6 +511,7 @@
     computeSusScore,
     gradeSusScore,
     summarizeSusScores,
+    sanitizeSusFeedback,
     computeLatencyStats,
     sanitizeCsvCell,
     buildCsvString,

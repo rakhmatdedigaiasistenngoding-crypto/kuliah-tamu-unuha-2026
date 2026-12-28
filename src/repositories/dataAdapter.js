@@ -142,11 +142,15 @@
     fetchSusSummary() { return this.#get('sus_summary'); }
     submitSusResponse(payload) {
       const calc = coreRef.computeSusScore(payload && payload.answers);
+      const fb = coreRef.sanitizeSusFeedback(payload || {});
       return this.#post({
         action: 'sus_submit',
         role: String((payload && payload.role) || 'Mahasiswa').trim().slice(0, 60),
+        device: fb.device,
         answers: payload.answers.map(Number),
         score: calc.score,
+        content_rating: fb.contentRating !== null ? fb.contentRating : '',
+        comment: fb.comment,
         client_token: String((payload && payload.clientToken) || '').slice(0, 64)
       });
     }
@@ -431,13 +435,17 @@
 
     async submitSusResponse(payload) {
       const calc = coreRef.computeSusScore(payload && payload.answers);
+      const fb = coreRef.sanitizeSusFeedback(payload || {});
       const entry = {
         id: `SUS-${Date.now().toString(36).toUpperCase()}`,
         timestamp: new Date().toISOString(),
         role: String((payload && payload.role) || 'Mahasiswa').trim().slice(0, 60),
+        device: fb.device,
         answers: payload.answers.map(Number),
         score: calc.score,
-        grade: calc.grade
+        grade: calc.grade,
+        contentRating: fb.contentRating,
+        comment: fb.comment
       };
       const nextSus = [...(this.state.susResponses || []), entry];
       this.#save({ ...this.state, susResponses: nextSus });

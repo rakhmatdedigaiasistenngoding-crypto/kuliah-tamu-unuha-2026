@@ -18,6 +18,9 @@ const MAX_QUESTION_LEN = 500;
 const MAX_ANSWER_LEN = 2000;
 const MAX_EMAIL_LEN = 120;
 const MAX_OTHER_LEN = 40;
+const MAX_SUS_COMMENT_LEN = 500;
+const VALID_SUS_DEVICES = ['Laptop / PC', 'Smartphone', 'Tablet'];
+const SUS_HEADERS = ['id', 'timestamp', 'role', 'answers_json', 'sus_score', 'client_token', 'device', 'content_rating', 'comment'];
 const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 const VALID_POLLS = {
@@ -107,7 +110,7 @@ function setupSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   ensureSheet_(ss, SHEET_POLLS, ['timestamp', 'poll_id', 'pilihan_json', 'client_token', 'other_text']);
   ensureSheet_(ss, SHEET_QUESTIONS, ['id', 'timestamp', 'nama', 'prodi', 'email_privat', 'topik', 'pertanyaan', 'status', 'jawaban', 'email_sent_at', 'order_no']);
-  ensureSheet_(ss, SHEET_SUS, ['id', 'timestamp', 'role', 'answers_json', 'sus_score', 'client_token']);
+  ensureSheet_(ss, SHEET_SUS, SUS_HEADERS);
 }
 
 function ensureSheet_(ss, name, headers) {
@@ -285,13 +288,19 @@ function handleSusSubmit_(body, lock) {
   const score = computeSusScore_(body.answers);
   const role = String(body.role || 'Mahasiswa').trim().slice(0, 60);
   const token = String(body.client_token || '').trim().slice(0, 64);
+  const rawDev = String(body.device || '').trim();
+  const device = VALID_SUS_DEVICES.indexOf(rawDev) !== -1 ? rawDev : VALID_SUS_DEVICES[0];
+  const rawRating = body.content_rating;
+  const ratingNum = Number(rawRating);
+  const contentRating = (rawRating !== '' && rawRating !== null && rawRating !== undefined && !isNaN(ratingNum) && Math.floor(ratingNum) === ratingNum && ratingNum >= 1 && ratingNum <= 5) ? ratingNum : '';
+  const comment = String(body.comment || '').trim().replace(/\s+/g, ' ').slice(0, MAX_SUS_COMMENT_LEN);
 
   lock.waitLock(10000);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  ensureSheet_(ss, SHEET_SUS, ['id', 'timestamp', 'role', 'answers_json', 'sus_score', 'client_token']);
+  ensureSheet_(ss, SHEET_SUS, SUS_HEADERS);
   const sheet = getSheetOrThrow_(ss, SHEET_SUS);
   const id = 'SUS-' + new Date().getTime().toString(36).toUpperCase();
-  sheet.appendRow([id, new Date(), sanitizeSheetCell_(role), JSON.stringify(body.answers.map(Number)), score, sanitizeSheetCell_(token)]);
+  sheet.appendRow([id, new Date(), sanitizeSheetCell_(role), JSON.stringify(body.answers.map(Number)), score, sanitizeSheetCell_(token), sanitizeSheetCell_(device), contentRating, sanitizeSheetCell_(comment)]);
   const g = gradeSusScore_(score);
   return { ok: true, id: id, score: score, grade: g.grade, label: g.label, summary: getSusSummary_() };
 }

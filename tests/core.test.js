@@ -249,7 +249,7 @@ test('Konfigurasi v1.12: splitHighlightSegments, kamus lengkap 61 istilah, & blu
   assert.ok(Data.SLIDES.filter((s) => Boolean(s.researchFocus)).length >= 5);
 });
 
-test('Konfigurasi v1.14/v3.2: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
+test('Konfigurasi v1.14/v3.3: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const { SearchToolbar } = require('../src/components/searchToolbar.js');
@@ -268,7 +268,7 @@ test('Konfigurasi v1.14/v3.2: SearchToolbar reusable & cache-buster ?v= sinkron 
   assert.ok(assetRefs.length >= 26, `Harus ada >= 26 referensi CSS/JS lokal modular, dapat ${assetRefs.length}`);
   const versions = new Set(assetRefs.map((m) => m[2]));
   assert.equal(versions.size, 1, `Semua CSS/JS lokal harus memakai 1 versi ?v= yang sama, dapat: ${[...versions].join(', ')}`);
-  assert.equal([...versions][0], '?v=3.2');
+  assert.equal([...versions][0], '?v=3.3');
 });
 
 test('v2.0 Smart Research: SUS Brooke (1996) computeSusScore & summarizeSusScores akurat', () => {
@@ -836,4 +836,54 @@ test('v3.2 Mobile touch swipe: detectHorizontalSwipe & wiring di Deck + Comic', 
   const mediaSrc = fs.readFileSync(path.join(root, 'src', 'components', 'mediaView.js'), 'utf8');
   assert.ok(deckSrc.includes('detectHorizontalSwipe') && deckSrc.includes("'touchstart'") && deckSrc.includes("'touchend'"));
   assert.ok(mediaSrc.includes('detectHorizontalSwipe') && mediaSrc.includes("'touchstart'") && mediaSrc.includes("'touchend'"));
+});
+
+test('v3.3 SUS + masukan di luar SUS: diksi seragam, sanitasi, sitasi ID, device, komentar, & Code.gs 9 kolom', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+
+  // 1. Diksi seragam butir #1 & daftar perangkat
+  assert.equal(Core.SUS_ITEMS[0].text, 'Saya rasa saya akan sering menggunakan portal ini.');
+  assert.deepEqual([...Core.SUS_DEVICES], ['Laptop / PC', 'Smartphone', 'Tablet']);
+
+  // 2. sanitizeSusFeedback
+  const cleanFb = Core.sanitizeSusFeedback({ device: 'Smartphone', contentRating: 5, comment: '  Materi   sangat jelas!  ' });
+  assert.deepEqual(cleanFb, { device: 'Smartphone', contentRating: 5, comment: 'Materi sangat jelas!' });
+  const badFb = Core.sanitizeSusFeedback({ device: 'Smartwatch', contentRating: 9, comment: 'x'.repeat(600) });
+  assert.equal(badFb.device, 'Laptop / PC');
+  assert.equal(badFb.contentRating, null);
+  assert.equal(badFb.comment.length, 500);
+
+  // 3. LocalDemoAdapter menyimpan metadata di luar skor SUS tanpa mengubah skor baku
+  const adapter = new Repo.LocalDemoAdapter({ storageKey: 'test_v33_sus', demoPin: 'PIN', pollTopics: APP_CONFIG.POLL_TOPICS });
+  const res = await adapter.submitSusResponse({
+    role: 'Mahasiswa',
+    device: 'Smartphone',
+    answers: [5, 1, 5, 1, 4, 2, 5, 1, 4, 2],
+    contentRating: 5,
+    comment: 'Swipe di HP lancar, mantap!'
+  });
+  assert.equal(res.score, 90);
+  const saved = adapter.state.susResponses[0];
+  assert.equal(saved.device, 'Smartphone');
+  assert.equal(saved.contentRating, 5);
+  assert.equal(saved.comment, 'Swipe di HP lancar, mantap!');
+
+  // 4. Markup widget ResearchToolsView
+  const ResearchToolsView = require('../src/components/researchToolsView.js');
+  const mockContainer = { innerHTML: '', querySelector: () => null };
+  ResearchToolsView.renderSusWidget({ container: mockContainer, core: Core, susSummary: res.summary, onSubmit: () => {}, onNotify: () => {} });
+  assert.ok(mockContainer.innerHTML.includes('Sharfina &amp; Santoso (2016)'));
+  assert.ok(mockContainer.innerHTML.includes('id="susDeviceInput"'));
+  assert.ok(mockContainer.innerHTML.includes('bernada <strong>negatif</strong>'));
+  assert.ok(mockContainer.innerHTML.includes('Di Luar Perhitungan Skor SUS'));
+  assert.ok(mockContainer.innerHTML.includes('name="sus_content_rating"'));
+  assert.ok(mockContainer.innerHTML.includes('id="susCommentInput"'));
+
+  // 5. backend/Code.gs mendukung 9 kolom Evaluasi_SUS & sanitasi CWE-1236
+  const gs = fs.readFileSync(path.join(root, 'backend', 'Code.gs'), 'utf8');
+  assert.ok(gs.includes("'device', 'content_rating', 'comment'"));
+  assert.ok(gs.includes('sanitizeSheetCell_(device)'));
+  assert.ok(gs.includes('sanitizeSheetCell_(comment)'));
 });

@@ -14,12 +14,14 @@
   }
 
   /**
-   * Widget Kuesioner Evaluasi Kegunaan Portal (SUS 10 Butir — Brooke, 1996).
-   * Menghasilkan data riset empiris nyata untuk validasi pengguna akhir.
+   * Widget Kuesioner Evaluasi Kegunaan Portal (SUS 10 Butir — Brooke, 1996; adaptasi ID: Sharfina & Santoso, 2016)
+   * + masukan tambahan terpisah di luar perhitungan skor SUS.
    */
   function renderSusWidget({ container, core, susSummary, onSubmit, onNotify }) {
     if (!container) return;
     const esc = core.escapeHtml;
+    const devices = Array.isArray(core.SUS_DEVICES) ? core.SUS_DEVICES : ['Laptop / PC', 'Smartphone', 'Tablet'];
+    const defaultDevice = typeof window !== 'undefined' && window.innerWidth <= 768 ? 'Smartphone' : 'Laptop / PC';
     const sum = susSummary || { count: 0, avgScore: 0, minScore: 0, maxScore: 0, grade: '-', label: 'Belum Ada Data' };
     const badgeCls = sum.count === 0 ? 'pill-muted' : sum.avgScore >= 80.3 ? 'pill-emerald' : sum.avgScore >= 68 ? 'pill-amber' : 'pill-rose';
     const avgEl = container.querySelector('#susAvgScoreVal');
@@ -45,13 +47,21 @@
       </fieldset>
     `).join('');
 
+    const deviceOptionsHtml = devices.map((dev) => `<option value="${esc(dev)}"${dev === defaultDevice ? ' selected' : ''}>${esc(dev)}</option>`).join('');
+    const contentScaleHtml = [1, 2, 3, 4, 5].map((val) => `
+      <label class="sus-radio">
+        <input type="radio" name="sus_content_rating" value="${val}">
+        <span>${val}</span>
+      </label>
+    `).join('');
+
     container.innerHTML = `
       <article class="card sus-card">
         <div class="sus-head">
           <div>
-            <span class="pill pill-emerald">Instrumen Riset Aktif • Brooke (1996)</span>
+            <span class="pill pill-emerald">Instrumen Riset Aktif • Brooke (1996); Adaptasi ID: Sharfina &amp; Santoso (2016)</span>
             <h3>Evaluasi Kegunaan Portal (Kuesioner SUS 10 Butir)</h3>
-            <p class="muted">Skala <strong>1</strong> (Sangat Tidak Setuju) s.d. <strong>5</strong> (Sangat Setuju). Skor otomatis dihitung 0–100 tanpa menyimpan nama atau email.</p>
+            <p class="muted">Portal ini juga dirancang sebagai rujukan belajar &amp; template proyek mandiri pasca-acara. Skala <strong>1</strong> (Sangat Tidak Setuju) s.d. <strong>5</strong> (Sangat Setuju). Skor SUS dihitung otomatis 0–100 tanpa menyimpan nama atau email.</p>
           </div>
           <div class="sus-summary-box">
             <small>Rata-rata Skor SUS</small>
@@ -60,13 +70,22 @@
           </div>
         </div>
         <form id="susSurveyForm" novalidate>
-          <div class="sus-role-row">
-            <label for="susRoleInput">Peran Responden (Anonim)</label>
-            <select id="susRoleInput" class="input" style="max-width:260px;">
-              <option value="Mahasiswa">Mahasiswa</option>
-              <option value="Dosen / Pengajar">Dosen / Pengajar</option>
-              <option value="Praktisi / Umum">Praktisi / Umum</option>
-            </select>
+          <div class="sus-meta-grid">
+            <div class="sus-meta-field">
+              <label for="susRoleInput">Peran Responden (Anonim)</label>
+              <select id="susRoleInput" class="input">
+                <option value="Mahasiswa">Mahasiswa</option>
+                <option value="Dosen / Pengajar">Dosen / Pengajar</option>
+                <option value="Praktisi / Umum">Praktisi / Umum</option>
+              </select>
+            </div>
+            <div class="sus-meta-field">
+              <label for="susDeviceInput">Perangkat yang Digunakan</label>
+              <select id="susDeviceInput" class="input">${deviceOptionsHtml}</select>
+            </div>
+          </div>
+          <div class="sus-neg-alert" role="note">
+            <strong>Perhatikan arah pernyataan:</strong> nomor genap (<strong>#2, #4, #6, #8, #10</strong>) bernada <strong>negatif</strong> — jika menurut Anda portal sudah mudah dan konsisten, pilih skor rendah (1–2) pada nomor genap.
           </div>
           <div class="sus-scale-legend muted">
             <span>1 = Sangat Tidak Setuju</span>
@@ -74,8 +93,30 @@
             <span>5 = Sangat Setuju</span>
           </div>
           <div class="sus-items-list">${rowsHtml}</div>
+          <div class="sus-extra-box">
+            <div class="sus-extra-head">
+              <span class="pill pill-muted">Di Luar Perhitungan Skor SUS • Opsional</span>
+              <h4>Manfaat Materi &amp; Masukan Perbaikan</h4>
+              <p class="muted">Bagian ini tidak memengaruhi skor SUS baku di atas, tetapi sangat membantu evaluasi konten dan penyempurnaan portal.</p>
+            </div>
+            <fieldset class="sus-item-row sus-extra-rating">
+              <legend>Materi &amp; media di portal ini membantu saya memahami cara mengubah proyek kuliah menjadi riset dan perangkat lunak bersih.</legend>
+              <div class="sus-scale" role="radiogroup" aria-label="Skala manfaat materi 1 sampai 5">
+                ${contentScaleHtml}
+                <button type="button" id="btnClearContentRating" class="btn btn-ghost btn-xs">Hapus</button>
+              </div>
+            </fieldset>
+            <div class="sus-comment-group">
+              <label for="susCommentInput">Komentar / Masukan Tambahan (Opsional)</label>
+              <textarea id="susCommentInput" class="input sus-comment-textarea" rows="3" maxlength="500" placeholder="Bagian yang paling membantu, kendala yang ditemui (mis. tampilan HP/slide/komik), atau saran perbaikan portal..."></textarea>
+              <div class="counter-row">
+                <span>Anonim — mohon tidak mencantumkan nama, email, atau nomor pribadi.</span>
+                <span id="susCommentCounter">0 / 500</span>
+              </div>
+            </div>
+          </div>
           <div class="sus-actions">
-            <button type="submit" class="btn btn-primary btn-sm">Kirim Evaluasi SUS (Anonim)</button>
+            <button type="submit" class="btn btn-primary btn-sm">Kirim Evaluasi &amp; Masukan (Anonim)</button>
             <span id="susLastFeedback" class="muted" style="font-size:13px;"></span>
           </div>
         </form>
@@ -83,6 +124,17 @@
     `;
 
     const form = container.querySelector('#susSurveyForm');
+    const commentEl = container.querySelector('#susCommentInput');
+    const counterEl = container.querySelector('#susCommentCounter');
+    const clearRatingBtn = container.querySelector('#btnClearContentRating');
+    if (commentEl && counterEl) {
+      commentEl.addEventListener('input', () => { counterEl.textContent = `${commentEl.value.length} / 500`; });
+    }
+    if (clearRatingBtn && form) {
+      clearRatingBtn.addEventListener('click', () => {
+        form.querySelectorAll('input[name="sus_content_rating"]').forEach((r) => { r.checked = false; });
+      });
+    }
     if (form) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -96,15 +148,24 @@
           answers.push(Number(picked.value));
         }
         const role = form.querySelector('#susRoleInput')?.value || 'Mahasiswa';
+        const device = form.querySelector('#susDeviceInput')?.value || defaultDevice;
+        const pickedContent = form.querySelector('input[name="sus_content_rating"]:checked');
+        const contentRating = pickedContent ? Number(pickedContent.value) : null;
+        const comment = commentEl ? commentEl.value.trim() : '';
         const btn = form.querySelector('button[type="submit"]');
         btn.disabled = true;
         try {
-          const res = await onSubmit({ role, answers });
-          form.reset();
-          if (res && typeof res.score === 'number') {
-            const fb = container.querySelector('#susLastFeedback');
-            const lbl = res.label || (core.gradeSusScore ? core.gradeSusScore(res.score).label : '');
-            if (fb) fb.textContent = `Terima kasih! Skor SUS Anda: ${res.score.toFixed(1)}${lbl ? ` (${lbl})` : ''}.`;
+          const res = await onSubmit({ role, device, answers, contentRating, comment });
+          if (res) {
+            form.reset();
+            const devEl = form.querySelector('#susDeviceInput');
+            if (devEl) devEl.value = defaultDevice;
+            if (counterEl) counterEl.textContent = '0 / 500';
+            if (typeof res.score === 'number') {
+              const fb = container.querySelector('#susLastFeedback');
+              const lbl = res.label || (core.gradeSusScore ? core.gradeSusScore(res.score).label : '');
+              if (fb) fb.textContent = `Terima kasih! Skor SUS Anda: ${res.score.toFixed(1)}${lbl ? ` (${lbl})` : ''}.`;
+            }
           }
         } finally {
           btn.disabled = false;

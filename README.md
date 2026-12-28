@@ -15,7 +15,7 @@ Aplikasi dibangun **100% tanpa bundler & tanpa `type="module"`** sehingga tetap 
 
 ```text
 Kuliah_Tamu_UNUHA_2026/
-├── index.html                        # Shell Portal + Deck 17 Slide (seluruh aset sinkron ?v=3.2)
+├── index.html                        # Shell Portal + Deck 17 Slide (seluruh aset sinkron ?v=3.3)
 ├── styles/                           # CSS modular 4 lapisan (tokens, portal, search, deck)
 ├── UI_RULES.md                       # Kontrak desain, token warna, tipografi & standar pencarian
 ├── AUDIT_SMART_RESEARCH_CLEAN_SOFTWARE.md # Audit empiris sebelum/sesudah refactoring (v1.14 -> v2.5)
@@ -33,7 +33,7 @@ Kuliah_Tamu_UNUHA_2026/
 ├── backend/Code.gs                   # Backend Apps Script modular (doPost 23 baris + Evaluasi_SUS)
 ├── assets/brand/                     # Logo dua kampus, foto narasumber & siluet gedung
 ├── assets/ai-compare/                # Slot screenshot opsional Slide 12 (prompt-asal.png & prompt-pbo.png)
-└── tests/core.test.js                # 20 unit test deterministik (mock fetch, sync 2 arah Kata Kunci & Clean-Code Guard <= 550)
+└── tests/core.test.js                # 26 unit test deterministik (mock fetch, sync 2 arah Kata Kunci & Clean-Code Guard <= 550)
 ```
 
 ### Contoh Diagram-as-Code (Mermaid — Otomatis Dirender GitHub)
@@ -136,7 +136,7 @@ Portal ini dirancang sebagai template pembelajaran yang bersih dan mudah diadapt
 | Dimensi Audit (`v2.5`) | Skor | Catatan Jujur |
 | :--- | :---: | :--- |
 | **Clean Software** | **9,4 / 10** | `Adapter`, `Decorator`, `Factory`, `Open/Closed Registry`, anti-XSS, CWE-1236 ganda, PII firewall. |
-| **Clean Code** | **9,4 / 10** | 19 berkas JS logika `<= 550` baris, 0 *dead code*, 20 unit test otomatis, 0 drift Kata Kunci. |
+| **Clean Code** | **9,4 / 10** | 20 berkas JS logika `<= 550` baris, 0 *dead code*, 26 unit test otomatis, 0 drift Kata Kunci. |
 | **Smart Research** | **9,2 / 10** | 5 polling, Q&A, SUS Brooke (1996), telemetri `p50`/`p95`, 3 ekspor anonim CSV/JSON. |
 | **Learnability & UX** | **9,6 / 10** | Timer 80 mnt lintas halaman, laser merah di slide/modal, 16 contoh, 67 Kata Kunci Kasir v4, Zoom Berdampingan. |
 | **Template Reusability** | **9,1 / 10** | Config-driven DOM, `tokens.css`, Registry; perlu sinkronisasi manual `VALID_POLLS`/`VALID_TOPICS` di `Code.gs`. |
