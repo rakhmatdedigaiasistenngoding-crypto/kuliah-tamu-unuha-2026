@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal Kuliah Tamu Prodi Informatika Universitas Nurul Huda 2026 — Smart Research, Clean Software: Mengubah Proyek Kuliah Menjadi Riset Publikasi & Produk Nyata.">
+  <title>Kuliah Tamu Universitas Nurul Huda 2026 — Smart Research, Clean Software</title>
+  <link rel="icon" href="./assets/brand/logo-uti.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="./styles/tokens.css?v=2.9">
+  <link rel="stylesheet" href="./styles/portal.css?v=2.9">
+  <link rel="stylesheet" href="./styles/search.css?v=2.9">
+  <link rel="stylesheet" href="./styles/deck.css?v=2.9">
+</head>
+<body>
+  <header class="portal-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-campus-item">
+          <img src="./assets/brand/logo-uti.png" alt="Logo Universitas Teknokrat Indonesia" class="brand-logo-img" data-cfg-src="brandLeftLogo">
+          <strong class="brand-campus-name" data-cfg="brandLeftName">Universitas Teknokrat Indonesia</strong>
+        </span>
+        <span class="brand-campus-sep" aria-hidden="true">×</span>
+        <span class="brand-campus-item">
+          <img src="./assets/brand/logo-unuha.png" alt="Logo Universitas Nurul Huda" class="brand-logo-img" data-cfg-src="brandRightLogo">
+          <strong class="brand-campus-name" data-cfg="brandRightName">Universitas Nurul Huda</strong>
+        </span>
+      </div>
+      <div id="portalTimerSlot" class="portal-timer-slot no-print" hidden></div>
+      <div class="header-right">
+        <nav class="portal-nav" aria-label="Menu Utama Portal">
+          <button type="button" class="nav-tab is-active" data-portal-tab="home">Beranda</button>
+          <button type="button" class="nav-tab" data-portal-tab="polling">Polling Pra-Acara</button>
+          <button type="button" class="nav-tab" data-portal-tab="qa">Tanya &amp; Q&amp;A</button>
+          <button type="button" class="nav-tab" data-portal-tab="references">Daftar Pustaka</button>
+          <button type="button" class="nav-tab" data-portal-tab="keywords">Kata Kunci</button>
+          <button type="button" class="nav-tab" data-portal-tab="architecture" hidden>Bedah Arsitektur</button>
+          <button type="button" class="nav-tab" data-portal-tab="media">Media Cerita</button>
+        </nav>
+        <button type="button" id="btnThemeToggle" class="theme-toggle" aria-label="Ubah tema warna"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Gelap</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <!-- ========== BERANDA ========== -->
+    <section id="section-home" class="portal-section is-active">
+      <div class="hero">
+        <div class="hero-stripe"></div>
+        <div class="hero-badges">
+          <span class="pill" data-cfg="kickerBadge">Kuliah Tamu • Prodi Informatika FST Universitas Nurul Huda</span>
+          <span class="pill" data-cfg="scheduleBadge">Rabu, 30 Desember 2026 • 13:30 WIB • Zoom Meet</span>
+          <span class="pill pill-amber" data-cfg="brandLeftName">Universitas Teknokrat Indonesia</span>
+          <span id="dataModeBadge" class="pill pill-amber">Memuat mode data...</span>
+        </div>
+        <h1>Smart Research,<br><span class="hero-gold">Clean Software</span></h1>
+        <p class="hero-sub" data-cfg="subtitle">Mengubah Proyek Kuliah Menjadi Riset Publikasi &amp; Produk Nyata</p>
+        <div class="hero-meta-grid">
+          <div class="meta-tile">
+            <small>Penyelenggara</small>
+            <strong data-cfg="hostShort">Universitas Nurul Huda</strong>
+            <span data-cfg="hostSubline">Prodi Informatika, FST • OKU Timur, Sumatera Selatan</span>
+          </div>
+          <div class="meta-tile">
+            <small>Narasumber</small>
+            <strong data-cfg="speakerName">Rakhmat Dedi G, M.Kom</strong>
+            <span data-cfg="speakerSubline">Prodi Informatika, FTIK — Universitas Teknokrat Indonesia • Bandar Lampung, Lampung</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="card home-action-dock" aria-label="Aksi Utama Presentasi">
+        <div class="dock-primary-actions">
+          <button type="button" class="btn btn-primary" data-open-deck="0">Mulai Presentasi Fullscreen (17 Slide)</button>
+        </div>
+        <p class="dock-hint muted">Gunakan tombol panah / klik tepi slide • Tekan <kbd>F</kbd> layar penuh • <kbd>G</kbd> daftar slide</p>
+      </section>
+
+      <div class="home-cards-grid" aria-label="Panduan Cepat Peserta">
+        <article class="card home-feature">
+          <span class="pill pill-crimson">Langkah 01 • Sebelum Acara</span>
+          <h3>Isi 5 Polling Pra-Acara</h3>
+          <p>Bantu petakan bahasa pemrograman, sumber informasi proyek, kendala utama, dan kebiasaan AI Anda sebelum sesi dimulai.</p>
+          <div class="guide-card-actions">
+            <button type="button" class="btn btn-ghost btn-sm guide-card-cta" data-portal-tab="polling">Buka Polling Pra-Acara →</button>
+          </div>
+        </article>
+        <article class="card home-feature">
+          <span class="pill pill-amber">Langkah 02 • Saat Acara</span>
+          <h3>Kirim &amp; Pantau Q&amp;A</h3>
+          <p>Kirim pertanyaan langsung lewat portal. Nomor urut ditentukan moderator dan pertanyaan terjawab otomatis turun rapi ke bawah.</p>
+          <div class="guide-card-actions">
+            <button type="button" class="btn btn-ghost btn-sm guide-card-cta" data-portal-tab="qa">Buka Papan Q&amp;A →</button>
+          </div>
+        </article>
+        <article class="card home-feature">
+          <span class="pill pill-emerald">Langkah 03 • Setelah Acara</span>
+          <h3>Kata Kunci &amp; Repo Kode</h3>
+          <p>Pelajari ulang seluruh istilah &amp; pola arsitektur dari 17 slide lengkap dengan fitur pencarian cepat dan kode sumber terbuka.</p>
+          <div class="guide-card-actions">
+            <button type="button" class="btn btn-ghost btn-sm guide-card-cta" data-portal-tab="keywords">Buka Kata Kunci →</button>
+            <a class="btn btn-ghost btn-sm guide-card-cta" data-cfg-href="repoUrl" href="https://github.com/rakhmatdedigaiasistenngoding-crypto/kuliah-tamu-unuha-2026" target="_blank" rel="noopener noreferrer">Repo GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== POLLING PRA-ACARA ========== -->
+    <section id="section-polling" class="portal-section">
+      <div class="section-head">
+        <div>
+          <h2>Polling Pra-Acara (5 Topik)</h2>
+          <p>Hasil otomatis diurutkan sebagai grafik peringkat dan tersinkron ke <strong>Slide 02</strong> saat kuliah tamu berlangsung.</p>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshPolls">Muat Ulang Peringkat</button>
+          <button type="button" class="btn btn-ghost-danger btn-sm" id="btnResetDemo">Reset Data Demo</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-deck="1">Lihat di Slide 02</button>
+        </div>
+      </div>
+      <div id="pollsContainer" class="polls-stack"></div>
+      <div id="susWidgetContainer" class="sus-section-wrap"></div>
+    </section>
+
+    <!-- ========== TANYA & Q&A + MODERATOR ========== -->
+    <section id="section-qa" class="portal-section">
+      <div class="section-head">
+        <div>
+          <h2>Form Pertanyaan &amp; Papan Q&amp;A Publik</h2>
+          <p>Moderator menentukan nomor urut pertanyaan. Pertanyaan yang sudah dijawab otomatis turun ke bawah tanpa mengubah nomor urutnya.</p>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-open-deck="16">Lihat di Slide 17</button>
+        </div>
+      </div>
+
+      <div class="qa-layout">
+        <div class="card">
+          <h3>Kirim Pertanyaan</h3>
+          <p class="muted" style="font-size:13px;margin:4px 0 14px;">Email bersifat opsional dan tidak pernah ditampilkan kepada publik.</p>
+          <form id="qaForm" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="qaNama">Nama Lengkap *</label>
+                <input id="qaNama" class="input" type="text" maxlength="80" placeholder="Mis. Nadia Putri" required>
+              </div>
+              <div class="form-group">
+                <label for="qaProdi">Prodi / Semester (Opsional)</label>
+                <input id="qaProdi" class="input" type="text" maxlength="80" placeholder="Mis. Informatika Sem. 5">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="qaTopik">Topik Terkait</label>
+              <select id="qaTopik" class="input"></select>
+            </div>
+            <div class="form-group">
+              <label for="qaEmail">Email (Opsional)</label>
+              <input id="qaEmail" class="input" type="email" placeholder="nama@email.ac.id">
+              <small class="field-note">Isi hanya jika ingin menerima salinan balasan melalui email. Email tidak dipublikasikan.</small>
+            </div>
+            <div class="form-group hp-field" aria-hidden="true">
+              <label for="qaWebsite">Website</label>
+              <input id="qaWebsite" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="qaPertanyaan">Pertanyaan *</label>
+              <textarea id="qaPertanyaan" class="input" rows="4" maxlength="500" placeholder="Tulis pertanyaan Anda secara jelas..." required></textarea>
+              <div class="counter-row">
+                <span>Minimal 8 karakter</span>
+                <span id="qaCharCounter">0 / 500</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pertanyaan</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="qa-filter-bar">
+            <div class="chip-row">
+              <button type="button" class="chip-btn is-active" data-qa-filter="ALL">Semua</button>
+              <button type="button" class="chip-btn" data-qa-filter="APPROVED">Siap Dibahas</button>
+              <button type="button" class="chip-btn" data-qa-filter="ANSWERED">Sudah Terjawab</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshQa">Muat Ulang</button>
+          </div>
+          <div id="publicQaList" class="qa-cards-stack"></div>
+        </div>
+      </div>
+
+      <!-- PANEL MODERATOR PANITIA -->
+      <div class="card mod-wrapper">
+        <div id="modLoginView">
+          <div class="mod-head">
+            <div>
+              <h3>Panel Moderator Panitia &amp; Narasumber</h3>
+              <p class="muted" style="font-size:13px;">Buka di perangkat/jendela terpisah (jangan di-<em>share screen</em>). PIN diverifikasi di server Apps Script.</p>
+            </div>
+          </div>
+          <form id="modLoginForm" class="mod-login-form">
+            <input id="modPinInput" class="input" type="password" placeholder="Masukkan PIN Moderator" autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-sm">Buka Panel</button>
+            <small id="modDemoHint" class="muted" hidden></small>
+          </form>
+        </div>
+
+        <div id="modBoardView" hidden>
+          <div class="mod-head">
+            <div>
+              <h3>Antrean Moderasi &amp; Pengaturan Nomor Urut</h3>
+              <p class="muted" style="font-size:12.5px;">Atur <strong>No. Urut</strong> lalu klik <strong>Setujui / Simpan No.</strong>. Saat selesai dijawab, klik <strong>Tandai Dijawab</strong> agar turun ke bawah tanpa mengubah nomornya.</p>
+            </div>
+            <div class="section-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnModRefresh">Muat Ulang</button>
+              <button type="button" class="btn btn-ghost-danger btn-sm" id="btnModLogout">Kunci Panel</button>
+            </div>
+          </div>
+          <div id="modResearchTools" class="research-tools-wrap"></div>
+          <div id="modQuestionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DAFTAR PUSTAKA ========== -->
+    <section id="section-references" class="portal-section">
+      <div class="section-head">
+        <div>
+          <h2>Daftar Pustaka &amp; Rujukan Resmi</h2>
+          <p>Seluruh rujukan data industri, standar mutu perangkat lunak, dan karya fondasional yang dipakai pada materi kuliah tamu.</p>
+        </div>
+      </div>
+      <h3 class="ref-group-title">Kelompok A — Data Empiris, Survei Industri, &amp; Standar Mutakhir (2023–2026)</h3>
+      <div id="refModernList" class="ref-grid"></div>
+      <h3 class="ref-group-title">Kelompok B — Karya Fondasional (<em>Seminal Works</em>)</h3>
+      <div id="refFoundationalList" class="ref-grid"></div>
+    </section>
+
+    <!-- ========== KATA KUNCI & PENJELASAN ISTILAH ========== -->
+    <section id="section-keywords" class="portal-section">
+      <div class="section-head">
+        <div>
+          <h2>Kamus Kata Kunci &amp; Istilah</h2>
+          <p>Penjelasan ringkas seluruh istilah, singkatan, pola arsitektur, dan layanan yang muncul di 17 slide presentasi.</p>
+        </div>
+      </div>
+
+      <div id="keywordReturnBar" class="kw-return-bar" hidden>
+        <span id="keywordReturnText">Dibuka dari Slide Presentasi</span>
+        <button type="button" id="btnReturnToSlide" class="btn btn-primary btn-sm">← Kembali ke Slide</button>
+      </div>
+
+      <div class="kw-controls-panel card">
+        <div class="kw-controls-row">
+          <div class="kw-search-field">
+            <label for="keywordSearchInput">Cari kata kunci, singkatan, atau contoh (Enter = Berikutnya, Shift+Enter = Sebelumnya)</label>
+            <input id="keywordSearchInput" class="input" type="search" placeholder="Mis. empiris, API, Vibe Coding, Midtrans, UML, SUS, coupling..." aria-label="Cari kata kunci">
+          </div>
+          <span id="kwCountBadge" class="pill pill-crimson kw-count-badge">0 / 0 kata kunci</span>
+        </div>
+        <div class="kw-filter-row" role="tablist" aria-label="Filter kategori kata kunci">
+          <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-kw-cat="ALL">Semua</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-kw-cat="Smart Research">Smart Research</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-kw-cat="Clean Software">Clean Software</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-kw-cat="Clean Code">Clean Code</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-kw-cat="Era AI &amp; Tools">Era AI &amp; Tools</button>
+        </div>
+        <div id="kwSearchNavBar" class="kw-search-nav" hidden>
+          <span id="kwSearchMatchText"><strong>0 kecocokan</strong></span>
+          <span class="nav-spacer"></span>
+          <button type="button" id="btnKwPrevMatch" class="btn btn-ghost btn-sm">▲ Sebelumnya</button>
+          <button type="button" id="btnKwNextMatch" class="btn btn-ghost btn-sm">▼ Berikutnya</button>
+          <button type="button" id="btnKwResetSearch" class="btn btn-ghost-danger btn-sm">Reset</button>
+        </div>
+      </div>
+
+      <div id="keywordsGrid" class="kw-grid"></div>
+    </section>
+
+    <!-- ========== BEDAH ARSITEKTUR, FOKUS RISET & TEMPLATE ========== -->
+    <section id="section-architecture" class="portal-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Bedah Arsitektur, Hasil Audit &amp; Template Pembelajaran</h2>
+          <p>Bukti penerapan <em>Smart Research</em>, <em>Clean Software</em>, &amp; <em>Clean Code</em> langsung pada portal ini — terukur, jujur, dan siap dipakai ulang.</p>
+        </div>
+        <div class="section-actions">
+          <span class="pill pill-amber">Pratinjau Lokal • Disembunyikan saat Online</span>
+        </div>
+      </div>
+      <div id="archLiveShowcase"></div>
+    </section>
+
+    <!-- ========== MEDIA CERITA (VIDEO & KOMIK NOTEBOOKLM) ========== -->
+    <section id="section-media" class="portal-section">
+      <div class="section-head">
+        <div>
+          <h2>Media Cerita (Slide Bercerita &amp; Komik Edukatif)</h2>
+          <p>Ringkasan video narasi visual dan komik edukatif 10 halaman berstempel resmi untuk ulasan mandiri pasca-acara.</p>
+        </div>
+      </div>
+      <div id="mediaLiveShowcase"></div>
+    </section>
+  </main>
+
+  <footer class="portal-footer no-print">
+    Kuliah Tamu Prodi Informatika, FST <strong data-cfg="hostShort">Universitas Nurul Huda</strong> • Narasumber: <strong data-cfg="speakerName">Rakhmat Dedi G, M.Kom</strong> (<span data-cfg="speakerAffiliationShort">Prodi Informatika, FTIK — Universitas Teknokrat Indonesia</span>) •
+    <a data-cfg-mailto="speakerEmail" href="mailto:rakhmatdedig@teknokrat.ac.id">rakhmatdedig@teknokrat.ac.id</a>
+  </footer>
+
+  <!-- TOMBOL MELAYANG BACK-TO-TOP & KEMBALI KE SLIDE -->
+  <button type="button" id="btnFloatingReturnSlide" class="floating-return-slide no-print" hidden>← Kembali ke Slide 01</button>
+  <button type="button" id="btnBackToTop" class="no-print" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
+
+  <!-- ========== PRESENTATION DECK OVERLAY (KEYNOTE 16:9 BERSIH) ========== -->
+  <div id="deckOverlay" class="deck-overlay" aria-hidden="true" role="dialog" aria-label="Mode Presentasi 17 Slide">
+    <div class="deck-progress"><div id="deckProgressFill"></div></div>
+
+    <!-- BAR INSTITUSI DI ATAS LUAR FRAME KONTEN SLIDE (NAMA LENGKAP + 2 LOGO) -->
+    <div class="deck-top-brand-bar no-print">
+      <div class="deck-brand-combo">
+        <span class="deck-campus-chip">
+          <img src="./assets/brand/logo-uti.png" alt="Logo Universitas Teknokrat Indonesia" class="deck-campus-logo" data-cfg-src="brandLeftLogo">
+          <span data-cfg="brandLeftName">Universitas Teknokrat Indonesia</span>
+        </span>
+        <span class="deck-campus-x">×</span>
+        <span class="deck-campus-chip">
+          <img src="./assets/brand/logo-unuha.png" alt="Logo Universitas Nurul Huda" class="deck-campus-logo" data-cfg-src="brandRightLogo">
+          <span data-cfg="brandRightName">Universitas Nurul Huda</span>
+        </span>
+      </div>
+      <div class="deck-top-center-tools">
+        <div id="deckTimerSlot" class="deck-timer-slot" hidden></div>
+        <div class="deck-top-right" data-cfg="title">Smart Research, Clean Software</div>
+      </div>
+    </div>
+
+    <div class="deck-viewport" id="deckViewport">
+      <!-- ZONA KLIK NAVIGASI KIRI & KANAN SLIDE -->
+      <button type="button" id="deckEdgePrev" class="deck-edge-nav is-left no-print" aria-label="Slide Sebelumnya" title="Klik kiri untuk slide sebelumnya">‹</button>
+      <div class="deck-stage-shell" id="deckStageShell">
+        <div id="deckStage" class="deck-stage"></div>
+      </div>
+      <button type="button" id="deckEdgeNext" class="deck-edge-nav is-right no-print" aria-label="Slide Berikutnya" title="Klik kanan untuk slide berikutnya">›</button>
+    </div>
+
+    <div class="deck-bar no-print">
+      <div class="deck-bar-left">
+        <button type="button" id="deckCloseBtn" class="deck-btn" title="Keluar (Esc)">← Portal</button>
+        <span id="deckEpisodeBadge" class="pill pill-muted">Pembuka • 0/4</span>
+      </div>
+      <div class="deck-bar-center">
+        <button type="button" id="deckPrev" class="deck-btn" title="Slide Sebelumnya (←)">← <span class="hide-xs">Sebelumnya</span></button>
+        <span id="deckCounter" class="deck-counter">01 / 17</span>
+        <button type="button" id="deckNext" class="deck-btn" title="Slide Berikutnya (→ / Spasi)"><span class="hide-xs">Berikutnya</span> →</button>
+      </div>
+      <div class="deck-bar-right">
+        <button type="button" id="deckLaserBtn" class="deck-btn is-laser-active" title="Pointer Laser Merah (L)" aria-pressed="true">● Laser</button>
+        <button type="button" id="deckThemeBtn" class="deck-btn" title="Ubah Mode Gelap / Terang"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Gelap</span></button>
+        <button type="button" id="deckGridBtn" class="deck-btn" title="Tampilkan Semua Slide (G)">Grid</button>
+        <button type="button" id="deckFullscreenBtn" class="deck-btn hide-xs" title="Layar Penuh (F)">Fullscreen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL GRID OVERVIEW 17 SLIDE ========== -->
+  <div id="gridModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-label="Daftar 17 Slide">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Navigasi Cepat — 17 Slide</strong>
+        <button type="button" id="gridModalClose" class="deck-btn">Tutup (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <div id="gridModalContent" class="grid-thumbs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL LIGHTBOX ZOOM (SLIDE 12–14) ========== -->
+  <div id="zoomModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-label="Perbesar Perbandingan AI">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomModalTitle">Perbandingan Prompt AI</strong>
+        <div class="zoom-controls">
+          <button type="button" class="deck-btn zoom-mode-btn" data-zoom-mode="both" title="Tampilkan Before &amp; After berdampingan">Berdampingan</button>
+          <button type="button" class="deck-btn zoom-mode-btn" data-zoom-mode="bad">Before</button>
+          <button type="button" class="deck-btn zoom-mode-btn" data-zoom-mode="good">After</button>
+          <button type="button" id="zoomOutBtn" class="deck-btn" title="Perkecil (-)">Zoom −</button>
+          <span id="zoomLevelLabel" class="pill pill-muted">100%</span>
+          <button type="button" id="zoomInBtn" class="deck-btn" title="Perbesar (+)">Zoom +</button>
+          <button type="button" id="zoomResetBtn" class="deck-btn" title="Reset (0)">Reset</button>
+          <button type="button" id="zoomModalClose" class="deck-btn">Tutup (Esc)</button>
+        </div>
+      </div>
+      <div id="zoomModalBody" class="modal-body zoom-body"></div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL CONTOH KONKRET ON-DEMAND (POIN 10) ========== -->
+  <div id="exampleModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-label="Contoh Konkret Materi">
+    <div class="modal-box modal-example">
+      <div class="modal-head">
+        <div>
+          <span id="exampleModalBadge" class="pill pill-crimson">Contoh</span>
+          <strong id="exampleModalTitle" style="display:block;margin-top:4px;font-size:17px;">Contoh Materi</strong>
+        </div>
+        <button type="button" id="exampleModalClose" class="deck-btn">Tutup (Esc)</button>
+      </div>
+      <div id="exampleModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./src/config.js?v=2.9"></script>
+  <script src="./src/core/pure.js?v=2.9"></script>
+  <script src="./src/repositories/dataAdapter.js?v=2.9"></script>
+  <script src="./src/data/slidesData.js?v=2.9"></script>
+  <script src="./src/data/examplesData.js?v=2.9"></script>
+  <script src="./src/slides/slideRegistry.js?v=2.9"></script>
+  <script src="./src/slides/openingSlides.js?v=2.9"></script>
+  <script src="./src/slides/researchSlides.js?v=2.9"></script>
+  <script src="./src/slides/softwareSlides.js?v=2.9"></script>
+  <script src="./src/slides/codeAndClosingSlides.js?v=2.9"></script>
+  <script src="./src/components/searchToolbar.js?v=2.9"></script>
+  <script src="./src/components/presentationTimer.js?v=2.9"></script>
+  <script src="./src/components/keywordsView.js?v=2.9"></script>
+  <script src="./src/components/zoomView.js?v=2.9"></script>
+  <script src="./src/components/architectureView.js?v=2.9"></script>
+  <script src="./src/components/mediaView.js?v=2.9"></script>
+  <script src="./src/components/pollView.js?v=2.9"></script>
+  <script src="./src/components/qaView.js?v=2.9"></script>
+  <script src="./src/components/researchToolsView.js?v=2.9"></script>
+  <script src="./src/services/deckController.js?v=2.9"></script>
+  <script src="./src/services/portalController.js?v=2.9"></script>
+  <script src="./src/main.js?v=2.9"></script>
+</body>
+</html>

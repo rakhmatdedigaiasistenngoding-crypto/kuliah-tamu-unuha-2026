@@ -1,0 +1,29 @@
+Buat Video Overview (Explainer / Slide Bercerita) dalam Bahasa Indonesia berdasarkan sumber "NOTEBOOKLM_SOURCE_UNUHA_2026.md".
+
+Pengaturan utama:
+- Audiens target: Mahasiswa Program Studi Informatika yang sudah memahami dasar pemrograman, serta dosen pendamping.
+- Gaya penyampaian: Bercerita hangat, jelas, mengalir seperti sesi diskusi santai bersama mentor kampus — tanpa basa-basi pembuka yang panjang dan bebas kalimat klise AI.
+- Sub-format / gaya visual: Explainer (Terstruktur) dengan alur kisah 6 babak, rasio 16:9.
+- Aksen visual: Bersih, tipografi editorial kontras tinggi, palet krem kertas hangat dengan aksen merah marun akademik (#8B0000), hijau elegan (#14532D), dan emas tipis (#B45309).
+
+Alur 6 babak (ikuti urutan 17 slide di sumber tanpa menambah klaim atau angka di luar sumber):
+1. Pembuka & Realitas Tugas Kuliah (Slide 01–03): Ceritakan kenapa banyak proyek kuliah berhenti tepat saat nilai keluar, lalu perkenalkan peta 3 lapis: Smart Research → Clean Software → Clean Code.
+2. Mulai dari Masalah Nyata & Peta Sebelum Ngoding (Slide 04–05): Tunjukkan Product Discovery 2 lapis (observasi/wawancara → rumusan masalah) dan peran UML, ERD, C4 Model (C1–C4), serta Mermaid di README.md.
+3. Mengubah Aplikasi Jadi Bukti Riset (Slide 06–08): Jelaskan kontrak IPredictor (RuleBasedPredictor, RandomForestPredictor, LocalLLMHybridPredictor — wajib tegaskan angka akurasi/latensi adalah ilustrasi konsep), strategi Build Once Harvest Thrice, 4 metrik valid (F1/RMSE, ISO/IEC 25010:2023 Maintainability, RPS/p50/p95, SUS Brooke 1996), serta 3 pagar etika riset AI.
+4. Arsitektur Modern di Dunia Nyata (Slide 09–11): Kaitkan contoh WhatsApp, Gojek, Spotify, dan Mobile Legends dengan tren bahasa 2025–2026 (Stack Overflow 2025 & GitHub Octoverse 2025–2026), 3 lapisan bersih (Antarmuka, Logika Bisnis, Akses Data/Layanan), dan 4 syarat produk siap masyarakat (.env, validasi domain/server, pesan error ramah, README.md).
+5. Era AI & Bedah Kode Nyata (Slide 12–14): Bahas temuan GitClear 2025 dan Google DORA 2025 ("AI is an Amplifier, Not a Fix"), kontras Vibe Coding vs prompt berpola Clean Software, enkapsulasi penjaga aturan vs setStok(-5), serta autopsi God Controller Kasir (Before 1 fungsi campur aduk vs After 4 peran: CheckoutHandler, PricingCore, PaymentGateway, OrderPaidEvent).
+6. Penutup & Aksi Hari Ini (Slide 15–17): Tutup dengan 4 Langkah Awal Perubahan yang realistis dimulai malam ini dari proyek yang sedang dikerjakan.
+
+Aturan kejujuran & identitas:
+- Sebutkan secara wajar penyelenggara "Universitas Nurul Huda" dan narasumber "Rakhmat Dedi G, M.Kom" dari "Universitas Teknokrat Indonesia".
+- Jangan mengarang statistik, kutipan, maupun referensi baru di luar sumber.
+- Tutup narasi dengan ringkasan 3 poin praktis yang mudah diingat mahasiswa.
+
+------------------------------------------------------------
+VARIAN TAMBAHAN (OPSIONAL — SALIN JIKA INGIN MEMBUAT FORMAT LAIN)
+
+[A. Bila memilih Slide Deck (8 slide, 16:9, Presenter Slides)]
+Buat Slide Deck 8 slide berbahasa Indonesia dari "NOTEBOOKLM_SOURCE_UNUHA_2026.md" mengikuti alur 6 babak di atas + Slide 1 Judul Resmi (UTI × UNUHA 2026) + Slide 8 Daftar Pustaka & 4 Langkah Awal Perubahan. Maksimal 4 poin ringkas per slide, aksen merah marun (#8B0000) dan hijau (#14532D).
+
+[B. Bila memilih Audio Overview (Podcast AI, Deep Dive, ~5-7 menit)]
+Buat Audio Overview berbahasa Indonesia dengan fokus langsung pada 3 pertanyaan inti: (1) Mengapa proyek kuliah sering gagal menjadi riset maupun produk nyata? (2) Apa arti "AI is an Amplifier, Not a Fix" dan bagaimana membedakan Vibe Coding vs prompt berpola Clean Software? (3) Bagaimana memulai 4 Langkah Awal Perubahan pada proyek yang sudah telanjur berantakan? Kurangi basa-basi pembuka dan tetap setia pada fakta di sumber.

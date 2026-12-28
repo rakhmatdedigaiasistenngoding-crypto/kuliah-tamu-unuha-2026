@@ -1,0 +1,33 @@
+Buat Comic (Komik Edukatif Multi-Panel) dalam Bahasa Indonesia berdasarkan sumber "NOTEBOOKLM_SOURCE_UNUHA_2026.md" dan "SERIES_CHARACTER_BIBLE.md".
+
+Pengaturan utama:
+- Gaya visual: Webtoon Berwarna / Komik Edukatif bersih, garis tinta tegas, ekspresi natural, mudah dibaca di layar laptop maupun smartphone.
+- Rasio halaman: 16:9.
+- Jumlah halaman: 6 halaman (1 babak cerita per halaman, maksimal 4–5 panel per halaman agar dialog singkat dan tidak padat).
+- Audiens target: Mahasiswa Informatika yang sedang mengerjakan proyek kuliah, tugas akhir, atau skripsi.
+
+Aturan karakter, pakaian, & identitas kampus (WAJIB):
+- Gunakan Anchor Token karakter tetap dari "SERIES_CHARACTER_BIBLE.md" secara konsisten di seluruh 6 halaman:
+  * Pak Rakhmat (dosen pria berkacamata persegi tipis, batik merah marun #8B0000 berkerah penuh rapi, membawa tablet sketsa).
+  * Raka (mahasiswa pria berambut pendek rapi, polo hijau zaitun #3F6212 berkerah penuh rapi, membawa laptop).
+  * Nadia (mahasiswi berjilbab hijau zamrud gelap #14532D, kemeja krem #F5F0E6 berkerah penuh rapi, membawa buku catatan grid).
+- Semua karakter dan figuran wajib mengenakan pakaian berkerah penuh dan sopan. Dilarang kaus oblong atau hoodie terbuka.
+- Warna dominan bingkai: krem hangat (#FBF7F2), aksen merah marun (#8B0000), hijau zamrud (#14532D), dan garis emas halus (#B45309).
+- Footer kecil di bagian bawah setiap halaman: "Kuliah Tamu UTI × UNUHA 2026 — Smart Research, Clean Software".
+- Jangan menggambar ulang logo kampus apa pun; sisakan 1 sudut kanan atas kosong kecil yang bersih (bebas wajah dan balon dialog) pada setiap halaman untuk penempelan logo resmi secara lokal.
+
+Rangkaian cerita 6 halaman (setia pada isi sumber tanpa mengarang angka):
+- Halaman 1 — "Kenapa Tugas Kuliah Berhenti di Nilai?"
+  Raka bingung karena perubahan diskon kecil merusak fitur laporan di proyek kasirnya. Pak Rakhmat mengajak Raka dan Nadia melihat jebakan dua pola lama, lalu menampilkan papan 3 lapis: Smart Research → Clean Software → Clean Code.
+- Halaman 2 — "Mulai dari Lapangan, Bukan dari Editor Kode"
+  Nadia dan Raka mengamati meja kasir UMKM (observasi & wawancara). Pak Rakhmat menekankan Product Discovery 2 lapis: pahami masalah nyata dulu baru rumuskan pertanyaan riset terukur.
+- Halaman 3 — "Peta Arsitektur & Satu Kontrak untuk Eksperimen Riset"
+  Di tablet Pak Rakhmat tampil sketsa ringkas UML, ERD, C4 Model (C1–C4), dan Mermaid di README.md. Panel berikutnya menunjukkan 3 kartu mesin yang bertukar di balik kontrak IPredictor (RuleBased, RandomForest, LocalLLMHybrid) dengan catatan kecil "(ilustrasi)". Tunjukkan juga 4 metrik valid: F1/RMSE, ISO/IEC 25010:2023, RPS/p50/p95, dan SUS (0–100).
+- Halaman 4 — "Siap Dipakai Masyarakat & Jebakan Vibe Coding"
+  Tunjukkan perbandingan cepat 4 aplikasi populer (WhatsApp, Gojek, Spotify, Mobile Legends) serta papan kutipan Google DORA 2025: "AI is an Amplifier, Not a Fix". Raka terkejut melihat prompt asal menaruh API key di kode dan SQL concatenation, lalu Nadia menunjukkan versi aman memakai .env, validasi domain/server, pesan error ramah, dan Adapter/Mock.
+- Halaman 5 — "Autopsi God Controller Kasir: Before vs After"
+  Halaman terbelah dramatis: sisi kiri menampilkan monster berkabel kusut berlabel "Before — 1 God Controller + setStok(-5)"; sisi kanan menampilkan 4 kotak rapi berlabel "After — CheckoutHandler → PricingCore → PaymentGateway → OrderPaidEvent". Pak Rakhmat menjelaskan bahwa jika gateway WhatsApp gangguan, pembayaran tetap aman.
+- Halaman 6 — "4 Langkah Awal Perubahan Malam Ini"
+  Raka dan Nadia mencatat daftar 4 aksi nyata: (1) Validasi masalah nyata ke 1 mitra UMKM/sekolah/klinik, (2) Gambar 2 diagram inti dengan Mermaid di README.md, (3) Pecah 1 controller gemuk, (4) Siapkan 1 metrik uji (ISO 25010, latensi/RPS, atau SUS). Panel penutup menampilkan salam kolaborasi "Universitas Teknokrat Indonesia × Universitas Nurul Huda" dengan ruang kanan atas bersih untuk stempel logo lokal.
+
+Gaya dialog: Bahasa Indonesia natural, singkat (maksimal 12–16 kata per balon dialog), santai namun bermutu akademik, dan bebas kalimat klise AI.

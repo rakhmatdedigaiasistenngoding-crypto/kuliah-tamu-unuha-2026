@@ -1,0 +1,169 @@
+/* ============================================================================
+ * TEMA IDENTITAS: UNIVERSITAS TEKNOKRAT INDONESIA (SANG JUARA)
+ * Crimson (#A6192E / #7A0E1C) & Emas (#D97706 / #EAB308)
+ * v1.7: Light/Dark Mode, Top Dual-Campus Bar, Siluet Gedung Teknokrat,
+ * Navigasi Tepi Kiri/Kanan, Modal Contoh, Glosarium Pojok, & Mobile-First Audit.
+ * ============================================================================ */
+
+:root {
+  --bg: #f6f2f2;
+  --bg-soft: #efe9ea;
+  --surface: #ffffff;
+  --surface-2: #faf6f6;
+  --border: #e2d5d7;
+  --border-strong: #c8b2b5;
+
+  --text: #1c1315;
+  --text-soft: #4a3a3d;
+  --muted: #6f5b5f;
+
+  --crimson: #a6192e;
+  --crimson-dark: #7a0e1c;
+  --crimson-bright: #c41e3a;
+  --crimson-bg: rgba(166, 25, 46, 0.09);
+  --crimson-border: rgba(166, 25, 46, 0.28);
+  --crimson-text: #a6192e;
+
+  --gold: #8a5a00;
+  --gold-bright: #eab308;
+  --gold-bg: rgba(234, 179, 8, 0.16);
+  --gold-border: rgba(138, 90, 0, 0.35);
+
+  --emerald: #047857;
+  --emerald-bg: rgba(16, 185, 129, 0.12);
+  --emerald-border: rgba(4, 120, 87, 0.32);
+
+  --sky: #1d4ed8;
+  --sky-bg: rgba(37, 99, 235, 0.1);
+  --sky-border: rgba(29, 78, 216, 0.28);
+
+  --rose: #be123c;
+  --rose-bg: rgba(225, 29, 72, 0.1);
+  --rose-border: rgba(190, 18, 60, 0.3);
+
+  --slide-bg: #fffdfb;
+  --slide-grid: rgba(166, 25, 46, 0.036);
+  --slide-shadow: 0 24px 60px rgba(42, 10, 16, 0.28);
+  --deck-backdrop: #14080b;
+  --header-bg: #ffffff;
+  --silhouette-opacity: 0.07;
+
+  --code-bg: #161114;
+  --code-bar: #23191d;
+  --code-text: #f3ecee;
+
+  --shadow-sm: 0 2px 8px rgba(28, 19, 21, 0.05);
+  --shadow-md: 0 10px 24px rgba(28, 19, 21, 0.09);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-display: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+}
+
+html[data-theme="dark"] {
+  --bg: #120a0c;
+  --bg-soft: #180d10;
+  --surface: #1e1115;
+  --surface-2: #28171c;
+  --border: rgba(244, 196, 204, 0.14);
+  --border-strong: rgba(244, 196, 204, 0.28);
+
+  --text: #f8f1f2;
+  --text-soft: #dfd0d3;
+  --muted: #b0989d;
+
+  --crimson: #e11d48;
+  --crimson-dark: #9f1239;
+  --crimson-bright: #fb7185;
+  --crimson-bg: rgba(225, 29, 72, 0.16);
+  --crimson-border: rgba(251, 113, 133, 0.36);
+  --crimson-text: #fb7185;
+
+  --gold: #fbbf24;
+  --gold-bright: #fde047;
+  --gold-bg: rgba(251, 191, 36, 0.16);
+  --gold-border: rgba(251, 191, 36, 0.38);
+
+  --emerald: #34d399;
+  --emerald-bg: rgba(16, 185, 129, 0.16);
+  --emerald-border: rgba(52, 211, 153, 0.38);
+
+  --sky: #60a5fa;
+  --sky-bg: rgba(59, 130, 246, 0.16);
+  --sky-border: rgba(96, 165, 250, 0.38);
+
+  --rose: #fb7185;
+  --rose-bg: rgba(244, 63, 94, 0.16);
+  --rose-border: rgba(251, 113, 133, 0.38);
+
+  --slide-bg: #180d11;
+  --slide-grid: rgba(251, 191, 36, 0.042);
+  --slide-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+  --deck-backdrop: #070304;
+  --header-bg: #180d10;
+  --silhouette-opacity: 0.09;
+
+  --code-bg: #0f080b;
+  --code-bar: #1d1015;
+  --code-text: #f5eff0;
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  min-height: 100%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.deck-active {
+  overflow: hidden;
+}
+
+::selection { background: var(--crimson-bg); color: var(--text); }
+:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+.ui-ico { width: 15px; height: 15px; flex-shrink: 0; vertical-align: -2px; }
+.deck-counter, .s-bar-val, .s-metric strong, .s-kpi-big, .s-shield-num,
+.s-pillar-num, .order-badge, .code-ln, .s-mini-stat strong {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: var(--crimson-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--crimson-bg);
+  color: var(--crimson-text);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.muted { color: var(--muted); }
+
+
+/* Penomoran halaman kanan bawah wajib untuk cetak / PDF */
+@page { @bottom-right { content: "Halaman " counter(page) " / " counter(pages); font-size: 10pt; color: #6f5b5f; } }

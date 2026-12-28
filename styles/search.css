@@ -1,0 +1,230 @@
+/* ============ KAMUS KATA KUNCI (POLA KASIR V4) & RESEARCH TOOLS ============ */
+/* Kamus Kata Kunci Portal */
+.kw-return-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-left: 5px solid var(--crimson);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.kw-return-bar[hidden] { display: none; }
+.floating-return-slide {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-bright);
+  background: var(--crimson-dark);
+  color: #fef08a;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(16, 6, 9, 0.34);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+.floating-return-slide:hover { background: var(--crimson); color: #fff; transform: translateY(-2px); }
+.floating-return-slide[hidden] { display: none; }
+.kw-controls-panel {
+  position: sticky;
+  top: var(--kw-sticky-top, 72px);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--crimson-border);
+  box-shadow: var(--shadow-md);
+}
+.kw-controls-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 12px;
+  align-items: end;
+}
+.kw-search-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+  margin-bottom: 5px;
+}
+.kw-count-badge {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding: 8px 12px;
+  font-size: 12.5px;
+}
+.kw-filter-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.kw-search-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  font-size: 13px;
+  color: var(--text);
+}
+.kw-search-nav[hidden] { display: none; }
+.kw-search-nav .nav-spacer { flex: 1; }
+.kw-search-nav strong { font-variant-numeric: tabular-nums; }
+
+.kw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.kw-card { display: flex; flex-direction: column; gap: 9px; border-top: 4px solid var(--crimson); transition: box-shadow 0.2s ease, border-color 0.2s ease; }
+.kw-card.is-highlighted {
+  border: 2px solid var(--gold-bright);
+  border-top-width: 5px;
+  background: var(--gold-bg);
+  box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.25), var(--shadow-md);
+}
+.kw-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.kw-card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+.kw-card-head .pill { white-space: nowrap; flex-shrink: 0; }
+.card-match-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fde047;
+  color: #1c1315;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+mark.search-hit {
+  background: #fde047;
+  color: #1c1315;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+mark.search-hit.is-current {
+  background: #a6192e;
+  color: #fef9c3;
+  outline: 2px solid #eab308;
+}
+html[data-theme="dark"] mark.search-hit.is-current {
+  background: #e11d48;
+  color: #ffffff;
+  outline-color: #fde047;
+}
+
+.arch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.arch-card { display: flex; flex-direction: column; gap: 7px; border-top: 4px solid var(--emerald); }
+.arch-card > .pill { align-self: flex-start; }
+.arch-card h4 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.arch-metric { font-size: 12.8px; color: var(--crimson-text); }
+.template-step-list { display: flex; flex-direction: column; gap: 10px; }
+.template-step-card { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-left: 4px solid var(--crimson); }
+.template-step-num { width: 38px; height: 38px; flex-shrink: 0; border-radius: 9px; display: grid; place-items: center; background: var(--crimson-dark); color: #fde047; font-weight: 900; font-size: 17px; font-variant-numeric: tabular-nums; }
+.kw-card-head h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.15; }
+.kw-full { display: block; font-size: 12.5px; color: var(--crimson-text); font-weight: 700; }
+.kw-def { font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+.kw-example { font-size: 13px; color: var(--text); background: var(--surface-2); border-left: 3px solid var(--emerald); border-radius: 0 8px 8px 0; padding: 8px 11px; }
+.kw-card-footer { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 4px; }
+.kw-slide-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kw-example-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kw-slide-chip {
+  background: var(--crimson-bg);
+  color: var(--crimson-text);
+  border: 1px solid var(--crimson-border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.kw-slide-chip:hover { background: var(--crimson); color: #fff; }
+.kw-example-chip {
+  background: var(--gold-bg);
+  color: var(--text);
+  border: 1px solid var(--gold-border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.kw-example-chip:hover { background: #eab308; color: #1c1315; border-color: #b45309; }
+
+
+/* ============ SMART RESEARCH: SUS WIDGET & TELEMETRY / EXPORT PANEL ============ */
+.sus-section-wrap { margin-top: 24px; }
+.sus-card { border-left: 5px solid var(--emerald); }
+.sus-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
+.sus-head h3 { font-family: var(--font-display); font-size: 23px; font-weight: 700; margin: 8px 0 4px; }
+.sus-summary-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--emerald);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  min-width: 210px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sus-summary-box small { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+.sus-summary-box strong { font-family: var(--font-mono); font-size: 30px; font-weight: 900; color: var(--emerald); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sus-role-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sus-role-row label { font-size: 13px; font-weight: 700; color: var(--text-soft); }
+.sus-scale-legend { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 6px 10px; background: var(--surface-2); border-radius: 7px; margin-bottom: 10px; flex-wrap: wrap; }
+.sus-items-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.sus-item-row {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.sus-item-row legend { float: left; font-size: 13.5px; color: var(--text); flex: 1; min-width: 240px; padding: 0; }
+.sus-qnum { font-family: var(--font-mono); font-weight: 800; color: var(--crimson-text); margin-right: 4px; }
+.sus-scale { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.sus-radio { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; }
+.sus-radio input { accent-color: var(--emerald); }
+.sus-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.research-tools-wrap { margin-bottom: 16px; }
+.research-tools-box {
+  background: var(--surface-2);
+  border: 1px solid var(--emerald-border);
+  border-left: 5px solid var(--emerald);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.research-tools-head h4 { font-size: 16px; margin: 6px 0 2px; color: var(--text); }
+.telemetry-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.telemetry-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; text-align: center; }
+.telemetry-stat small { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+.telemetry-stat strong { display: block; font-family: var(--font-mono); font-size: 15px; color: var(--crimson-text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.research-export-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+

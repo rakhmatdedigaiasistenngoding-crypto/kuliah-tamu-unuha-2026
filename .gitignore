@@ -1,0 +1,19 @@
+# Heavy raw NotebookLM master assets (use lightweight WebP/PDF + YouTube embed for GitHub Pages)
+assets/media/Smart_Research_Clean_Software.mp4
+assets/media/Komik - Dari_Tugas_Kuliah_Jadi_Riset_Nyata.pdf
+
+# Internal AI session & auditor tracking (local only)
+AGENTS.md
+AI_MISTAKES_INDEX.md
+AI_MISTAKES_LOG.md
+LIVING_AUDIT_STATE.json
+LIVING_STATUS_AND_MIGRATION_BOARD.md
+PROJECT_KNOWLEDGE_MAP.md
+MASTER_PEMBAHASAN_UNUHA.md
+PANDUAN_DETAIL_ISI_SLIDE.md
+living_notes/
+
+# OS / temporary artifacts
+*.tmp
+.DS_Store
+Thumbs.db
