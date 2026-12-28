@@ -456,6 +456,27 @@
     return '';
   }
 
+  /**
+   * Deteksi gestur swipe horizontal sentuh (mencegah konflik dengan scroll vertikal).
+   * @param {number} startX
+   * @param {number} startY
+   * @param {number} endX
+   * @param {number} endY
+   * @param {{ minDistance?: number, maxVerticalRatio?: number, maxDurationMs?: number, elapsedMs?: number }} [opts]
+   * @returns {'left'|'right'|''}
+   */
+  function detectHorizontalSwipe(startX, startY, endX, endY, opts = {}) {
+    if (![startX, startY, endX, endY].every((v) => typeof v === 'number' && Number.isFinite(v))) return '';
+    const minDist = typeof opts.minDistance === 'number' ? opts.minDistance : 50;
+    const maxVRatio = typeof opts.maxVerticalRatio === 'number' ? opts.maxVerticalRatio : 0.7;
+    const maxDur = typeof opts.maxDurationMs === 'number' ? opts.maxDurationMs : 700;
+    if (typeof opts.elapsedMs === 'number' && opts.elapsedMs > maxDur) return '';
+    const dx = endX - startX;
+    const dy = endY - startY;
+    if (Math.abs(dx) < minDist || Math.abs(dy) > Math.abs(dx) * maxVRatio) return '';
+    return dx < 0 ? 'left' : 'right';
+  }
+
   const Core = Object.freeze({
     MAX_QUESTION_LENGTH,
     MAX_OTHER_TEXT_LENGTH,
@@ -478,7 +499,8 @@
     buildCsvString,
     anonymizeQuestionsForExport,
     isLocalPreviewEnvironment,
-    extractYouTubeVideoId
+    extractYouTubeVideoId,
+    detectHorizontalSwipe
   });
 
   if (typeof module !== 'undefined' && module.exports) {

@@ -249,7 +249,7 @@ test('Konfigurasi v1.12: splitHighlightSegments, kamus lengkap 61 istilah, & blu
   assert.ok(Data.SLIDES.filter((s) => Boolean(s.researchFocus)).length >= 5);
 });
 
-test('Konfigurasi v1.14/v3.1: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
+test('Konfigurasi v1.14/v3.2: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const { SearchToolbar } = require('../src/components/searchToolbar.js');
@@ -268,7 +268,7 @@ test('Konfigurasi v1.14/v3.1: SearchToolbar reusable & cache-buster ?v= sinkron 
   assert.ok(assetRefs.length >= 26, `Harus ada >= 26 referensi CSS/JS lokal modular, dapat ${assetRefs.length}`);
   const versions = new Set(assetRefs.map((m) => m[2]));
   assert.equal(versions.size, 1, `Semua CSS/JS lokal harus memakai 1 versi ?v= yang sama, dapat: ${[...versions].join(', ')}`);
-  assert.equal([...versions][0], '?v=3.1');
+  assert.equal([...versions][0], '?v=3.2');
 });
 
 test('v2.0 Smart Research: SUS Brooke (1996) computeSusScore & summarizeSusScores akurat', () => {
@@ -818,4 +818,22 @@ test('v3.1 Evaluasi SUS tab, modResearchTools fail-closed, Beranda Media Cerita,
   const s07 = reg.render(7, { esc: Core.escapeHtml, config: APP_CONFIG, core: Core, data: Data, meta: Data.SLIDES[6], state: {} });
   assert.ok(!s07.includes('Contoh 10 Butir SUS'), 'Slide 07 tidak boleh memiliki tombol duplikat Contoh 10 Butir SUS di header');
   assert.ok(s07.includes('data-value="sus"'), 'Tombol Lihat Contoh SUS di kartu KPI bawah tetap harus ada');
+});
+
+test('v3.2 Mobile touch swipe: detectHorizontalSwipe & wiring di Deck + Comic', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+
+  assert.equal(Core.detectHorizontalSwipe(300, 200, 120, 210, { elapsedMs: 180 }), 'left');
+  assert.equal(Core.detectHorizontalSwipe(100, 200, 280, 215, { elapsedMs: 220 }), 'right');
+  assert.equal(Core.detectHorizontalSwipe(200, 200, 165, 205, { elapsedMs: 150 }), '');
+  assert.equal(Core.detectHorizontalSwipe(200, 400, 140, 200, { elapsedMs: 180 }), '');
+  assert.equal(Core.detectHorizontalSwipe(300, 200, 100, 200, { elapsedMs: 900 }), '');
+  assert.equal(Core.detectHorizontalSwipe(NaN, 200, 100, 200), '');
+
+  const deckSrc = fs.readFileSync(path.join(root, 'src', 'services', 'deckController.js'), 'utf8');
+  const mediaSrc = fs.readFileSync(path.join(root, 'src', 'components', 'mediaView.js'), 'utf8');
+  assert.ok(deckSrc.includes('detectHorizontalSwipe') && deckSrc.includes("'touchstart'") && deckSrc.includes("'touchend'"));
+  assert.ok(mediaSrc.includes('detectHorizontalSwipe') && mediaSrc.includes("'touchstart'") && mediaSrc.includes("'touchend'"));
 });

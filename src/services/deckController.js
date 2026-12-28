@@ -79,6 +79,7 @@
       this.#bindLaserPointer();
       this.#bindModals();
       this.#bindStageClicks();
+      this.#bindTouchSwipe();
       this.#bindResize();
       this.#bindKeyboard();
     }
@@ -215,6 +216,28 @@
         if (relX <= 0.16) this.prev();
         else if (relX >= 0.84) this.next();
       });
+    }
+
+    #bindTouchSwipe() {
+      const host = this.viewport || this.stage;
+      if (!host || !this.core || typeof this.core.detectHorizontalSwipe !== 'function') return;
+      let start = null;
+      const modalOpen = () => [this.gridModal, this.zoomModal, this.exampleModal].some((m) => m && m.classList.contains('is-open'));
+      host.addEventListener('touchstart', (e) => {
+        if (!this.#isOpen || !e.touches || e.touches.length !== 1 || modalOpen()) { start = null; return; }
+        const t = e.target;
+        if (t && t.closest && t.closest('input, textarea, select, button, a')) { start = null; return; }
+        for (let cur = t; cur && cur !== host; cur = cur.parentElement) {
+          if (cur.matches && cur.matches('pre, code, table, .code-box, .s-code-lg') && cur.scrollWidth > cur.clientWidth + 4) { start = null; return; }
+        }
+        start = { x: e.touches[0].clientX, y: e.touches[0].clientY, time: Date.now() };
+      }, { passive: true });
+      host.addEventListener('touchend', (e) => {
+        if (!start || !e.changedTouches || !e.changedTouches.length) { start = null; return; }
+        const dir = this.core.detectHorizontalSwipe(start.x, start.y, e.changedTouches[0].clientX, e.changedTouches[0].clientY, { elapsedMs: Date.now() - start.time });
+        start = null;
+        if (dir === 'left') this.next(); else if (dir === 'right') this.prev();
+      }, { passive: true });
     }
 
     #bindResize() {

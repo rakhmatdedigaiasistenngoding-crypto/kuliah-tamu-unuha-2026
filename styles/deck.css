@@ -203,6 +203,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  touch-action: pan-y;
 }
 
 /* Pita gradien Crimson -> Gold di tepi atas setiap slide */

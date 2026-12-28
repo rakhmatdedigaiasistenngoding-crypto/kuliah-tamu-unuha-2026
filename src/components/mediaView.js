@@ -85,15 +85,16 @@
           <div class="comic-stage-wrap">
             <img id="comicStageImg" class="comic-stage-img" src="${pages[0] ? esc(pages[0].src) : ''}" alt="${pages[0] ? esc(`Halaman ${pages[0].page}: ${pages[0].title}`) : 'Halaman komik'}">
           </div>
+          <p class="mobile-swipe-hint">← Geser gambar ke kiri/kanan untuk pindah halaman →</p>
 
           <div class="comic-controls">
-            <button type="button" id="comicZoomBtn" class="btn btn-ghost btn-sm">Perbesar / Zoom</button>
+            <button type="button" id="comicZoomBtn" class="btn btn-ghost btn-sm">Perbesar <span class="hide-xs">/ Zoom</span></button>
             <div class="comic-caption">
               <strong id="comicPageTitle">${pages[0] ? esc(`Halaman ${pages[0].page} — ${pages[0].title}`) : ''}</strong>
             </div>
             <div class="comic-control-right">
-              <button type="button" id="comicPrevBtn" class="btn btn-ghost btn-sm" disabled>← Sebelumnya</button>
-              <button type="button" id="comicNextBtn" class="btn btn-primary btn-sm"${pages.length <= 1 ? ' disabled' : ''}>Berikutnya →</button>
+              <button type="button" id="comicPrevBtn" class="btn btn-ghost btn-sm" disabled>← <span class="hide-xs">Sebelumnya</span></button>
+              <button type="button" id="comicNextBtn" class="btn btn-primary btn-sm"${pages.length <= 1 ? ' disabled' : ''}><span class="hide-xs">Berikutnya</span> →</button>
             </div>
           </div>
 
@@ -186,6 +187,25 @@
     if (stageImg) stageImg.addEventListener('click', () => setLightboxOpen(true));
     if (thumbPrevBtn && thumbsTrack) thumbPrevBtn.addEventListener('click', () => thumbsTrack.scrollBy({ left: -240, behavior: 'smooth' }));
     if (thumbNextBtn && thumbsTrack) thumbNextBtn.addEventListener('click', () => thumbsTrack.scrollBy({ left: 240, behavior: 'smooth' }));
+
+    const attachSwipe = (el) => {
+      if (!el || typeof core.detectHorizontalSwipe !== 'function') return;
+      let start = null;
+      el.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) { start = null; return; }
+        start = { x: e.touches[0].clientX, y: e.touches[0].clientY, time: Date.now() };
+      }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        if (!start || !e.changedTouches || !e.changedTouches.length) { start = null; return; }
+        const end = e.changedTouches[0];
+        const dir = core.detectHorizontalSwipe(start.x, start.y, end.clientX, end.clientY, { elapsedMs: Date.now() - start.time });
+        start = null;
+        if (dir === 'left') syncPage(currentIdx + 1);
+        else if (dir === 'right') syncPage(currentIdx - 1);
+      }, { passive: true });
+    };
+    attachSwipe(container.querySelector('.comic-stage-wrap'));
+    attachSwipe(container.querySelector('.comic-lb-body'));
     thumbs.forEach((btn) => {
       btn.addEventListener('click', () => syncPage(Number(btn.getAttribute('data-comic-idx') || 0)));
     });
