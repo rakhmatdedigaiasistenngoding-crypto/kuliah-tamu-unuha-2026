@@ -132,6 +132,7 @@
       this.#applyConfigToDom();
       this.#syncArchitectureVisibility();
       this.#renderReferencesTab();
+      this.#renderSusWidget();
       if (this.mediaView) this.mediaView.mountMediaSection({ container: document.getElementById('mediaLiveShowcase'), config: this.config, core: this.core, isLocal: this.#allowArchitectureTab });
       if (this.#allowArchitectureTab) this.#renderArchitectureBlueprints();
     }
@@ -473,9 +474,12 @@
     }
 
     #renderResearchTools() {
-      if (!this.researchView) return;
+      const el = document.getElementById('modResearchTools');
+      if (!el) return;
+      el.hidden = !this.#allowArchitectureTab;
+      if (!this.#allowArchitectureTab || !this.researchView) { el.innerHTML = ''; return; }
       this.researchView.renderResearchExportPanel({
-        container: document.getElementById('modResearchTools'),
+        container: el,
         core: this.core,
         adapter: this.adapter,
         pollTopics: this.config.POLL_TOPICS,

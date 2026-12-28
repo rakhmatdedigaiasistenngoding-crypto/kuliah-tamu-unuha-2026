@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,600;0,700;1,600&display=swap">
-  <link rel="stylesheet" href="./styles/tokens.css?v=3.0">
-  <link rel="stylesheet" href="./styles/portal.css?v=3.0">
-  <link rel="stylesheet" href="./styles/search.css?v=3.0">
-  <link rel="stylesheet" href="./styles/deck.css?v=3.0">
+  <link rel="stylesheet" href="./styles/tokens.css?v=3.1">
+  <link rel="stylesheet" href="./styles/portal.css?v=3.1">
+  <link rel="stylesheet" href="./styles/search.css?v=3.1">
+  <link rel="stylesheet" href="./styles/deck.css?v=3.1">
 </head>
 <body>
   <header class="portal-header no-print">
@@ -38,6 +38,7 @@
           <button type="button" class="nav-tab" data-portal-tab="keywords">Kata Kunci</button>
           <button type="button" class="nav-tab" data-portal-tab="architecture" hidden>Bedah Arsitektur</button>
           <button type="button" class="nav-tab" data-portal-tab="media">Media Cerita</button>
+          <button type="button" class="nav-tab" data-portal-tab="sus">Evaluasi SUS</button>
         </nav>
         <button type="button" id="btnThemeToggle" class="theme-toggle" aria-label="Ubah tema warna"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Gelap</span></button>
       </div>
@@ -97,9 +98,10 @@
         </article>
         <article class="card home-feature">
           <span class="pill pill-emerald">Langkah 03 • Setelah Acara</span>
-          <h3>Kata Kunci &amp; Repo Kode</h3>
-          <p>Pelajari ulang seluruh istilah &amp; pola arsitektur dari 17 slide lengkap dengan fitur pencarian cepat dan kode sumber terbuka.</p>
+          <h3>Media Cerita, Kata Kunci &amp; Repo</h3>
+          <p>Tonton video Slide Bercerita, baca komik 10 halaman, cari istilah 17 slide, dan pelajari kode sumber terbuka.</p>
           <div class="guide-card-actions">
+            <button type="button" class="btn btn-ghost btn-sm guide-card-cta" data-portal-tab="media">Buka Media Cerita →</button>
             <button type="button" class="btn btn-ghost btn-sm guide-card-cta" data-portal-tab="keywords">Buka Kata Kunci →</button>
             <a class="btn btn-ghost btn-sm guide-card-cta" data-cfg-href="repoUrl" href="https://github.com/rakhmatdedigaiasistenngoding-crypto/kuliah-tamu-unuha-2026" target="_blank" rel="noopener noreferrer">Repo GitHub ↗</a>
           </div>
@@ -121,7 +123,6 @@
         </div>
       </div>
       <div id="pollsContainer" class="polls-stack"></div>
-      <div id="susWidgetContainer" class="sus-section-wrap"></div>
     </section>
 
     <!-- ========== TANYA & Q&A + MODERATOR ========== -->
@@ -216,7 +217,7 @@
               <button type="button" class="btn btn-ghost-danger btn-sm" id="btnModLogout">Kunci Panel</button>
             </div>
           </div>
-          <div id="modResearchTools" class="research-tools-wrap"></div>
+          <div id="modResearchTools" class="research-tools-wrap" hidden></div>
           <div id="modQuestionList"></div>
         </div>
       </div>
@@ -300,6 +301,20 @@
         </div>
       </div>
       <div id="mediaLiveShowcase"></div>
+    </section>
+
+    <!-- ========== EVALUASI KEGUNAAN SUS (BROOKE, 1996) ========== -->
+    <section id="section-sus" class="portal-section">
+      <div class="section-head">
+        <div>
+          <h2>Evaluasi Kegunaan Portal (SUS — Brooke, 1996)</h2>
+          <p>Kuesioner 10 butir berskala 1–5 untuk mengukur kemudahan penggunaan portal secara anonim (skor otomatis 0–100).</p>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-open-deck="6">Lihat di Slide 07</button>
+        </div>
+      </div>
+      <div id="susWidgetContainer" class="sus-section-wrap"></div>
     </section>
   </main>
 
@@ -412,27 +427,27 @@
 
   <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./src/config.js?v=3.0"></script>
-  <script src="./src/core/pure.js?v=3.0"></script>
-  <script src="./src/repositories/dataAdapter.js?v=3.0"></script>
-  <script src="./src/data/slidesData.js?v=3.0"></script>
-  <script src="./src/data/examplesData.js?v=3.0"></script>
-  <script src="./src/slides/slideRegistry.js?v=3.0"></script>
-  <script src="./src/slides/openingSlides.js?v=3.0"></script>
-  <script src="./src/slides/researchSlides.js?v=3.0"></script>
-  <script src="./src/slides/softwareSlides.js?v=3.0"></script>
-  <script src="./src/slides/codeAndClosingSlides.js?v=3.0"></script>
-  <script src="./src/components/searchToolbar.js?v=3.0"></script>
-  <script src="./src/components/presentationTimer.js?v=3.0"></script>
-  <script src="./src/components/keywordsView.js?v=3.0"></script>
-  <script src="./src/components/zoomView.js?v=3.0"></script>
-  <script src="./src/components/architectureView.js?v=3.0"></script>
-  <script src="./src/components/mediaView.js?v=3.0"></script>
-  <script src="./src/components/pollView.js?v=3.0"></script>
-  <script src="./src/components/qaView.js?v=3.0"></script>
-  <script src="./src/components/researchToolsView.js?v=3.0"></script>
-  <script src="./src/services/deckController.js?v=3.0"></script>
-  <script src="./src/services/portalController.js?v=3.0"></script>
-  <script src="./src/main.js?v=3.0"></script>
+  <script src="./src/config.js?v=3.1"></script>
+  <script src="./src/core/pure.js?v=3.1"></script>
+  <script src="./src/repositories/dataAdapter.js?v=3.1"></script>
+  <script src="./src/data/slidesData.js?v=3.1"></script>
+  <script src="./src/data/examplesData.js?v=3.1"></script>
+  <script src="./src/slides/slideRegistry.js?v=3.1"></script>
+  <script src="./src/slides/openingSlides.js?v=3.1"></script>
+  <script src="./src/slides/researchSlides.js?v=3.1"></script>
+  <script src="./src/slides/softwareSlides.js?v=3.1"></script>
+  <script src="./src/slides/codeAndClosingSlides.js?v=3.1"></script>
+  <script src="./src/components/searchToolbar.js?v=3.1"></script>
+  <script src="./src/components/presentationTimer.js?v=3.1"></script>
+  <script src="./src/components/keywordsView.js?v=3.1"></script>
+  <script src="./src/components/zoomView.js?v=3.1"></script>
+  <script src="./src/components/architectureView.js?v=3.1"></script>
+  <script src="./src/components/mediaView.js?v=3.1"></script>
+  <script src="./src/components/pollView.js?v=3.1"></script>
+  <script src="./src/components/qaView.js?v=3.1"></script>
+  <script src="./src/components/researchToolsView.js?v=3.1"></script>
+  <script src="./src/services/deckController.js?v=3.1"></script>
+  <script src="./src/services/portalController.js?v=3.1"></script>
+  <script src="./src/main.js?v=3.1"></script>
 </body>
 </html>

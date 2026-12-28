@@ -15,7 +15,7 @@ Aplikasi dibangun **100% tanpa bundler & tanpa `type="module"`** sehingga tetap 
 
 ```text
 Kuliah_Tamu_UNUHA_2026/
-├── index.html                        # Shell Portal + Deck 17 Slide (seluruh aset sinkron ?v=3.0)
+├── index.html                        # Shell Portal + Deck 17 Slide (seluruh aset sinkron ?v=3.1)
 ├── styles/                           # CSS modular 4 lapisan (tokens, portal, search, deck)
 ├── UI_RULES.md                       # Kontrak desain, token warna, tipografi & standar pencarian
 ├── AUDIT_SMART_RESEARCH_CLEAN_SOFTWARE.md # Audit empiris sebelum/sesudah refactoring (v1.14 -> v2.5)

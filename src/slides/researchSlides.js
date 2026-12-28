@@ -139,15 +139,10 @@
 
     registry.register(7, ({ esc, meta }) => `
       <div class="s-layout">
-        <div class="s-head s-head-flex">
-          <div>
-            ${renderKicker(meta, esc)}
-            <h2><em>Build Once, Harvest Thrice</em> &amp; 4 Metrik Riset Valid</h2>
-            <p>Naik kelas dari pengujian <em>“Tombol Simpan Berhasil”</em> menuju evaluasi ilmiah yang diakui jurnal.</p>
-          </div>
-          <div class="s-example-bar">
-            <button type="button" class="ex-trigger-btn" data-action="open-example" data-value="sus">Contoh 10 Butir SUS</button>
-          </div>
+        <div class="s-head">
+          ${renderKicker(meta, esc)}
+          <h2><em>Build Once, Harvest Thrice</em> &amp; 4 Metrik Riset Valid</h2>
+          <p>Naik kelas dari pengujian <em>“Tombol Simpan Berhasil”</em> menuju evaluasi ilmiah yang diakui jurnal.</p>
         </div>
         <div class="s-harvest-ribbon">
           <div class="s-ribbon-step is-1"><span class="s-ribbon-num">1</span><div><strong>Produk / Portofolio</strong><span>Repo rapi, demo berjalan, siap dipakai mitra.</span></div></div>

@@ -22,6 +22,14 @@
     const esc = core.escapeHtml;
     const sum = susSummary || { count: 0, avgScore: 0, minScore: 0, maxScore: 0, grade: '-', label: 'Belum Ada Data' };
     const badgeCls = sum.count === 0 ? 'pill-muted' : sum.avgScore >= 80.3 ? 'pill-emerald' : sum.avgScore >= 68 ? 'pill-amber' : 'pill-rose';
+    const avgEl = container.querySelector('#susAvgScoreVal');
+    const badgeEl = container.querySelector('#susSummaryBadge');
+    if (container.querySelector('#susSurveyForm') && avgEl && badgeEl) {
+      avgEl.textContent = sum.count > 0 ? sum.avgScore.toFixed(1) : '—';
+      badgeEl.className = `pill ${badgeCls}`;
+      badgeEl.textContent = sum.count > 0 ? `Grade ${sum.grade} • ${sum.label} (${sum.count} resp.)` : 'Belum Ada Responden';
+      return;
+    }
 
     const rowsHtml = core.SUS_ITEMS.map((item) => `
       <fieldset class="sus-item-row">

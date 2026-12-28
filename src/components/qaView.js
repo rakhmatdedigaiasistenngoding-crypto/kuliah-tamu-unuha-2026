@@ -42,6 +42,8 @@
         q.status === 'APPROVED' ? 'pill-crimson' :
         q.status === 'HIDDEN' ? 'pill-rose' : 'pill-amber';
       const isReplying = activeReplyId === q.id;
+      const isApproved = q.status === 'APPROVED';
+      const isAnswered = q.status === 'ANSWERED';
       const orderVal = q.order_no > 0 ? q.order_no : nextSuggestedNo;
       return `
         <div class="mod-item" data-mod-item="${esc(q.id)}">
@@ -61,8 +63,8 @@
               <input type="number" min="1" max="999" class="input mod-order-input" data-order-input="${esc(q.id)}" value="${orderVal}">
             </label>
             <div class="mod-actions">
-              <button type="button" class="btn btn-sm btn-primary" data-mod-op="APPROVE" data-mod-id="${esc(q.id)}">Setujui / Simpan No.</button>
-              <button type="button" class="btn btn-sm btn-emerald" data-mod-op="MARK_ANSWERED" data-mod-id="${esc(q.id)}">Tandai Dijawab</button>
+              <button type="button" class="btn btn-sm btn-primary" data-mod-op="APPROVE" data-mod-id="${esc(q.id)}" data-saved-order="${orderVal}" data-is-approved="${isApproved ? '1' : '0'}"${isApproved ? ' disabled' : ''}>${isApproved ? 'Sudah Disetujui' : 'Setujui / Simpan No.'}</button>
+              <button type="button" class="btn btn-sm btn-emerald" data-mod-op="MARK_ANSWERED" data-mod-id="${esc(q.id)}"${isAnswered ? ' disabled' : ''}>${isAnswered ? 'Sudah Dijawab' : 'Tandai Dijawab'}</button>
               <button type="button" class="btn btn-sm btn-sky" data-mod-op="TOGGLE_REPLY" data-mod-id="${esc(q.id)}">Balas</button>
               <button type="button" class="btn btn-sm btn-ghost-danger" data-mod-op="HIDE" data-mod-id="${esc(q.id)}">Sembunyikan</button>
             </div>
@@ -83,6 +85,23 @@
       `;
     }).join('');
 
+    listEl.querySelectorAll('[data-order-input]').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        const id = inp.getAttribute('data-order-input');
+        const approveBtn = listEl.querySelector(`[data-mod-op="APPROVE"][data-mod-id="${id}"]`);
+        if (!approveBtn || approveBtn.getAttribute('data-is-approved') !== '1') return;
+        const saved = core.normalizeOrderNo(approveBtn.getAttribute('data-saved-order'));
+        const cur = core.normalizeOrderNo(inp.value);
+        if (cur > 0 && cur !== saved) {
+          approveBtn.disabled = false;
+          approveBtn.textContent = 'Simpan No. Urut';
+        } else {
+          approveBtn.disabled = true;
+          approveBtn.textContent = 'Sudah Disetujui';
+        }
+      });
+    });
+
     listEl.querySelectorAll('[data-mod-op]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const op = btn.getAttribute('data-mod-op');
@@ -91,11 +110,12 @@
         if (op === 'CANCEL_REPLY') { onToggleReply(''); return; }
         const orderInput = listEl.querySelector(`[data-order-input="${id}"]`);
         const orderNo = orderInput ? core.normalizeOrderNo(orderInput.value) : 0;
+        const wasDisabled = btn.disabled;
         btn.disabled = true;
         try {
           await onAction(op === 'APPROVE' ? { id, op, order_no: orderNo } : { id, op });
         } finally {
-          btn.disabled = false;
+          if (btn.isConnected && !wasDisabled) btn.disabled = false;
         }
       });
     });

@@ -88,7 +88,8 @@
 
 .nav-tab:hover { background: var(--crimson-bg); color: var(--crimson-text); }
 .nav-tab.is-active { background: var(--crimson); color: #fff; box-shadow: 0 3px 10px rgba(166, 25, 46, 0.25); }
-.nav-tab[hidden], .portal-section[hidden] { display: none !important; }
+.nav-tab[hidden], .portal-section[hidden], #modResearchTools[hidden] { display: none !important; }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; filter: grayscale(0.35); box-shadow: none; transform: none; }
 
 .theme-toggle {
   display: inline-flex;
@@ -166,7 +167,6 @@
   font-family: inherit;
 }
 
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-sm { padding: 7px 13px; font-size: 12.5px; }
 
 .btn-primary {

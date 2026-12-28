@@ -249,7 +249,7 @@ test('Konfigurasi v1.12: splitHighlightSegments, kamus lengkap 61 istilah, & blu
   assert.ok(Data.SLIDES.filter((s) => Boolean(s.researchFocus)).length >= 5);
 });
 
-test('Konfigurasi v1.14/v3.0: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
+test('Konfigurasi v1.14/v3.1: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const { SearchToolbar } = require('../src/components/searchToolbar.js');
@@ -268,7 +268,7 @@ test('Konfigurasi v1.14/v3.0: SearchToolbar reusable & cache-buster ?v= sinkron 
   assert.ok(assetRefs.length >= 26, `Harus ada >= 26 referensi CSS/JS lokal modular, dapat ${assetRefs.length}`);
   const versions = new Set(assetRefs.map((m) => m[2]));
   assert.equal(versions.size, 1, `Semua CSS/JS lokal harus memakai 1 versi ?v= yang sama, dapat: ${[...versions].join(', ')}`);
-  assert.equal([...versions][0], '?v=3.0');
+  assert.equal([...versions][0], '?v=3.1');
 });
 
 test('v2.0 Smart Research: SUS Brooke (1996) computeSusScore & summarizeSusScores akurat', () => {
@@ -768,4 +768,54 @@ test('v3.0 Live AppsScriptAdapter wiring: APPS_SCRIPT_URL valid & mode apps-scri
   const liveAdapter = Repo.createDataAdapter(APP_CONFIG);
   assert.ok(liveAdapter instanceof Repo.MeasuredDataAdapter);
   assert.equal(liveAdapter.modeName, 'apps-script');
+});
+
+test('v3.1 Evaluasi SUS tab, modResearchTools fail-closed, Beranda Media Cerita, & tombol Setujui nonaktif', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('data-portal-tab="sus"'), 'Nav tab Evaluasi SUS wajib ada');
+  assert.ok(html.includes('id="section-sus" class="portal-section"'), 'Section Evaluasi SUS wajib ada');
+  assert.ok(html.includes('id="modResearchTools" class="research-tools-wrap" hidden'), 'modResearchTools wajib default hidden');
+  const homeMatch = html.match(/class="home-cards-grid"[\s\S]*?<\/div>\s*<\/section>/);
+  assert.ok(homeMatch && homeMatch[0].includes('data-portal-tab="media"'), 'Beranda Card 3 wajib memuat CTA Buka Media Cerita');
+  const pollMatch = html.match(/id="section-polling"[\s\S]*?<\/section>/);
+  assert.ok(pollMatch && !pollMatch[0].includes('id="susWidgetContainer"'), 'susWidgetContainer harus pindah ke tab Evaluasi SUS sendiri');
+  const susMatch = html.match(/id="section-sus"[\s\S]*?<\/section>/);
+  assert.ok(susMatch && susMatch[0].includes('id="susWidgetContainer"'), 'susWidgetContainer wajib ada di #section-sus');
+
+  const QaView = require('../src/components/qaView.js');
+  const mockList = {
+    innerHTML: '',
+    querySelectorAll: () => [],
+    querySelector: () => null
+  };
+  QaView.renderModeratorQueue({
+    listEl: mockList,
+    questions: [
+      { id: 'Q-APP', status: 'APPROVED', order_no: 1, nama: 'A', pertanyaan: 'Tanya 1' },
+      { id: 'Q-PEN', status: 'PENDING', order_no: 0, nama: 'B', pertanyaan: 'Tanya 2' },
+      { id: 'Q-ANS', status: 'ANSWERED', order_no: 2, nama: 'C', pertanyaan: 'Tanya 3' }
+    ],
+    activeReplyId: '',
+    core: Core,
+    onToggleReply: () => {},
+    onAction: () => {},
+    onSubmitReply: () => {}
+  });
+  assert.match(mockList.innerHTML, /data-mod-op="APPROVE" data-mod-id="Q-APP"[^>]*disabled>Sudah Disetujui<\/button>/);
+  assert.match(mockList.innerHTML, /data-mod-op="APPROVE" data-mod-id="Q-PEN"[^>]*>Setujui \/ Simpan No\.<\/button>/);
+  assert.doesNotMatch(mockList.innerHTML, /data-mod-op="APPROVE" data-mod-id="Q-PEN"[^>]*disabled/);
+  assert.match(mockList.innerHTML, /data-mod-op="MARK_ANSWERED" data-mod-id="Q-ANS"[^>]*disabled>Sudah Dijawab<\/button>/);
+
+  // Slide 07 bebas tombol duplikat "Contoh 10 Butir SUS" di header, tetap menyimpan tombol kartu bawah
+  const { SlideRendererRegistry, helpers } = require('../src/slides/slideRegistry.js');
+  const { registerResearchSlides } = require('../src/slides/researchSlides.js');
+  const reg = new SlideRendererRegistry();
+  registerResearchSlides(reg, helpers);
+  const s07 = reg.render(7, { esc: Core.escapeHtml, config: APP_CONFIG, core: Core, data: Data, meta: Data.SLIDES[6], state: {} });
+  assert.ok(!s07.includes('Contoh 10 Butir SUS'), 'Slide 07 tidak boleh memiliki tombol duplikat Contoh 10 Butir SUS di header');
+  assert.ok(s07.includes('data-value="sus"'), 'Tombol Lihat Contoh SUS di kartu KPI bawah tetap harus ada');
 });
