@@ -272,15 +272,15 @@
 
   const SUS_ITEMS = Object.freeze([
     Object.freeze({ id: 1, text: 'Saya rasa saya akan sering menggunakan portal ini.', positive: true }),
-    Object.freeze({ id: 2, text: 'Saya merasa portal ini terlalu rumit padahal seharusnya bisa lebih sederhana.', positive: false }),
+    Object.freeze({ id: 2, text: 'Saya merasa portal ini sederhana dan tidak berbelit-belit.', positive: true }),
     Object.freeze({ id: 3, text: 'Saya merasa portal ini mudah digunakan.', positive: true }),
-    Object.freeze({ id: 4, text: 'Saya membutuhkan bantuan orang teknis untuk dapat memakai portal ini.', positive: false }),
+    Object.freeze({ id: 4, text: 'Saya dapat memakai portal ini secara mandiri tanpa bantuan orang teknis.', positive: true }),
     Object.freeze({ id: 5, text: 'Berbagai fungsi dalam portal ini terintegrasi dengan baik.', positive: true }),
-    Object.freeze({ id: 6, text: 'Terlalu banyak ketidakkonsistenan di dalam portal ini.', positive: false }),
+    Object.freeze({ id: 6, text: 'Saya merasa tampilan dan alur di dalam portal ini konsisten.', positive: true }),
     Object.freeze({ id: 7, text: 'Saya membayangkan kebanyakan orang akan cepat belajar memakai portal ini.', positive: true }),
-    Object.freeze({ id: 8, text: 'Saya merasa portal ini sangat membingungkan saat digunakan.', positive: false }),
+    Object.freeze({ id: 8, text: 'Saya merasa portal ini sangat intuitif dan mudah dipahami saat digunakan.', positive: true }),
     Object.freeze({ id: 9, text: 'Saya merasa sangat percaya diri saat menggunakan portal ini.', positive: true }),
-    Object.freeze({ id: 10, text: 'Saya perlu belajar banyak hal dulu sebelum bisa mulai memakai portal ini.', positive: false })
+    Object.freeze({ id: 10, text: 'Saya dapat langsung memakai portal ini tanpa perlu belajar banyak hal baru terlebih dahulu.', positive: true })
   ]);
 
   function gradeSusScore(score) {
@@ -291,22 +291,23 @@
   }
 
   /**
-   * Menghitung skor System Usability Scale (SUS — Brooke, 1996) dari 10 jawaban skala 1–5.
-   * Butir ganjil (index genap): (v - 1); butir genap (index ganjil): (5 - v); total * 2.5.
+   * Menghitung skor SUS (default: All-Positive SUS — Sauro & Lewis, CHI 2011; opsional: mode 'standard' Brooke, 1996).
    * @param {number[]} answers
+   * @param {{ mode?: 'all-positive'|'standard' }} [opts]
    * @returns {{ score: number, grade: string, label: string }}
    */
-  function computeSusScore(answers) {
+  function computeSusScore(answers, opts) {
     if (!Array.isArray(answers) || answers.length !== 10) {
       throw new Error('Kuesioner SUS wajib berisi tepat 10 jawaban (skala 1–5).');
     }
+    const isStandard = Boolean(opts && opts.mode === 'standard');
     let sum = 0;
     for (let i = 0; i < 10; i++) {
       const n = Number(answers[i]);
       if (!Number.isInteger(n) || n < 1 || n > 5) {
         throw new Error(`Jawaban butir SUS #${i + 1} harus bilangan bulat 1–5.`);
       }
-      sum += i % 2 === 0 ? n - 1 : 5 - n;
+      sum += isStandard && i % 2 === 1 ? 5 - n : n - 1;
     }
     const score = Math.round(sum * 2.5 * 10) / 10;
     const g = gradeSusScore(score);

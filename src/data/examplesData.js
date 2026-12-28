@@ -424,7 +424,8 @@ const engines: IPredictor[] = [
           <li>Saya merasa sangat percaya diri saat menggunakan sistem ini. <em>(Positif)</em></li>
           <li>Saya perlu belajar banyak hal dulu sebelum bisa mulai memakai sistem ini. <em>(Negatif)</em></li>
         </ol>
-        <p class="ex-caption"><strong>Rumus Skor:</strong> Butir ganjil = <code>(skor - 1)</code>, butir genap = <code>(5 - skor)</code>, lalu jumlahkan semuanya dan kalikan <strong>2,5</strong>.</p>
+        <p class="ex-caption"><strong>Rumus Skor Standar (Brooke, 1996):</strong> Butir ganjil = <code>(skor - 1)</code>, butir genap = <code>(5 - skor)</code>, lalu jumlahkan semuanya dan kalikan <strong>2,5</strong>.</p>
+        <p class="ex-caption"><strong>Catatan Portal Ini:</strong> Tab <em>Evaluasi SUS</em> menggunakan varian tervalidasi <strong>All-Positive SUS (Sauro &amp; Lewis, ACM CHI 2011)</strong> dengan seluruh 10 pernyataan positif (<code>sum(skor - 1) × 2,5</code>) agar peserta tidak salah klik pada kalimat negatif.</p>
       `
     },
     iso_maintainability: {

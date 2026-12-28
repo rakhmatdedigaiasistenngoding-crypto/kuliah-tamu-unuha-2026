@@ -249,7 +249,7 @@ test('Konfigurasi v1.12: splitHighlightSegments, kamus lengkap 61 istilah, & blu
   assert.ok(Data.SLIDES.filter((s) => Boolean(s.researchFocus)).length >= 5);
 });
 
-test('Konfigurasi v1.14/v3.4: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
+test('Konfigurasi v1.14/v3.5: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const { SearchToolbar } = require('../src/components/searchToolbar.js');
@@ -268,21 +268,30 @@ test('Konfigurasi v1.14/v3.4: SearchToolbar reusable & cache-buster ?v= sinkron 
   assert.ok(assetRefs.length >= 26, `Harus ada >= 26 referensi CSS/JS lokal modular, dapat ${assetRefs.length}`);
   const versions = new Set(assetRefs.map((m) => m[2]));
   assert.equal(versions.size, 1, `Semua CSS/JS lokal harus memakai 1 versi ?v= yang sama, dapat: ${[...versions].join(', ')}`);
-  assert.equal([...versions][0], '?v=3.4');
+  assert.equal([...versions][0], '?v=3.5');
 });
 
-test('v2.0 Smart Research: SUS Brooke (1996) computeSusScore & summarizeSusScores akurat', () => {
+test('v2.0/v3.5 Smart Research: All-Positive SUS (Sauro & Lewis, 2011) & mode standard Brooke (1996)', () => {
   assert.equal(Core.SUS_ITEMS.length, 10);
-  const perfect = Core.computeSusScore([5, 1, 5, 1, 5, 1, 5, 1, 5, 1]);
+  assert.ok(Core.SUS_ITEMS.every((it) => it.positive === true), 'Seluruh 10 butir SUS wajib positive: true');
+  const perfect = Core.computeSusScore([5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
   assert.equal(perfect.score, 100);
   assert.equal(perfect.grade, 'A');
 
-  const worst = Core.computeSusScore([1, 5, 1, 5, 1, 5, 1, 5, 1, 5]);
+  const high = Core.computeSusScore([4, 4, 4, 4, 4, 4, 4, 4, 4, 4]);
+  assert.equal(high.score, 75);
+  assert.equal(high.grade, 'B');
+
+  const worst = Core.computeSusScore([1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
   assert.equal(worst.score, 0);
   assert.equal(worst.grade, 'D');
 
   const neutral = Core.computeSusScore([3, 3, 3, 3, 3, 3, 3, 3, 3, 3]);
   assert.equal(neutral.score, 50);
+
+  // Opsional mode standard Brooke (1996) tetap tersedia untuk perbandingan akademik
+  assert.equal(Core.computeSusScore([5, 1, 5, 1, 5, 1, 5, 1, 5, 1], { mode: 'standard' }).score, 100);
+  assert.equal(Core.computeSusScore([1, 5, 1, 5, 1, 5, 1, 5, 1, 5], { mode: 'standard' }).score, 0);
 
   assert.throws(() => Core.computeSusScore([5, 5, 5]), /10 jawaban/);
   assert.throws(() => Core.computeSusScore([6, 1, 5, 1, 5, 1, 5, 1, 5, 1]), /1–5/);
@@ -332,7 +341,7 @@ test('v2.0 MeasuredDataAdapter Decorator & config-driven LocalDemoAdapter SUS', 
   assert.equal(adapter.modeName, 'local-demo');
 
   await adapter.fetchPollSummary();
-  await adapter.submitSusResponse({ role: 'Mahasiswa', answers: [5, 2, 4, 2, 5, 1, 4, 2, 5, 1] });
+  await adapter.submitSusResponse({ role: 'Mahasiswa', answers: [5, 5, 4, 5, 5, 5, 4, 5, 5, 4] });
   const susRes = await adapter.fetchSusSummary();
   assert.equal(susRes.summary.count, 1);
   assert.ok(susRes.summary.avgScore >= 80);
@@ -384,6 +393,7 @@ test('v2.0 AppsScriptAdapter (mock fetch): CORS text/plain, privacy filter, & er
     assert.equal(postCall.init.headers['Content-Type'], 'text/plain;charset=utf-8');
     const parsedBody = JSON.parse(postCall.init.body);
     assert.equal(parsedBody.action, 'sus_submit');
+    assert.equal(parsedBody.sus_variant, 'all-positive');
     assert.equal(typeof parsedBody.score, 'number');
 
     const sus = await adapter.fetchSusSummary();
@@ -860,7 +870,7 @@ test('v3.3 SUS + masukan di luar SUS: diksi seragam, sanitasi, sitasi ID, device
   const res = await adapter.submitSusResponse({
     role: 'Mahasiswa',
     device: 'Smartphone',
-    answers: [5, 1, 5, 1, 4, 2, 5, 1, 4, 2],
+    answers: [5, 5, 5, 5, 4, 4, 5, 5, 4, 4],
     contentRating: 5,
     comment: 'Swipe di HP lancar, mantap!'
   });
@@ -870,21 +880,23 @@ test('v3.3 SUS + masukan di luar SUS: diksi seragam, sanitasi, sitasi ID, device
   assert.equal(saved.contentRating, 5);
   assert.equal(saved.comment, 'Swipe di HP lancar, mantap!');
 
-  // 4. Markup widget ResearchToolsView
+  // 4. Markup widget ResearchToolsView (All-Positive SUS + hanging indent)
   const ResearchToolsView = require('../src/components/researchToolsView.js');
   const mockContainer = { innerHTML: '', querySelector: () => null };
   ResearchToolsView.renderSusWidget({ container: mockContainer, core: Core, susSummary: res.summary, onSubmit: () => {}, onNotify: () => {} });
-  assert.ok(mockContainer.innerHTML.includes('Sharfina &amp; Santoso (2016)'));
+  assert.ok(mockContainer.innerHTML.includes('Sauro &amp; Lewis'));
   assert.ok(mockContainer.innerHTML.includes('id="susDeviceInput"'));
-  assert.ok(mockContainer.innerHTML.includes('bernada <strong>negatif</strong>'));
+  assert.ok(mockContainer.innerHTML.includes('class="sus-pos-note"'));
+  assert.ok(!mockContainer.innerHTML.includes('class="sus-neg-alert"'));
   assert.ok(mockContainer.innerHTML.includes('Di Luar Perhitungan Skor SUS'));
   assert.ok(mockContainer.innerHTML.includes('name="sus_content_rating"'));
   assert.ok(mockContainer.innerHTML.includes('id="susCommentInput"'));
   assert.ok(mockContainer.innerHTML.includes('class="sus-qline"') && mockContainer.innerHTML.includes('class="sus-qtext"'));
 
-  // 5. backend/Code.gs mendukung 9 kolom Evaluasi_SUS & sanitasi CWE-1236
+  // 5. backend/Code.gs mendukung 9 kolom Evaluasi_SUS, All-Positive default, & sanitasi CWE-1236
   const gs = fs.readFileSync(path.join(root, 'backend', 'Code.gs'), 'utf8');
   assert.ok(gs.includes("'device', 'content_rating', 'comment'"));
+  assert.ok(gs.includes('body.sus_variant || \'all-positive\''));
   assert.ok(gs.includes('sanitizeSheetCell_(device)'));
   assert.ok(gs.includes('sanitizeSheetCell_(comment)'));
 });

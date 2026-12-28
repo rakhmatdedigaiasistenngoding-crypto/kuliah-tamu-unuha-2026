@@ -145,6 +145,7 @@
       const fb = coreRef.sanitizeSusFeedback(payload || {});
       return this.#post({
         action: 'sus_submit',
+        sus_variant: 'all-positive',
         role: String((payload && payload.role) || 'Mahasiswa').trim().slice(0, 60),
         device: fb.device,
         answers: payload.answers.map(Number),

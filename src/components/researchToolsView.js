@@ -14,7 +14,7 @@
   }
 
   /**
-   * Widget Kuesioner Evaluasi Kegunaan Portal (SUS 10 Butir — Brooke, 1996; adaptasi ID: Sharfina & Santoso, 2016)
+   * Widget Kuesioner Evaluasi Kegunaan Portal (All-Positive SUS — Sauro & Lewis, CHI 2011; berbasis Brooke, 1996)
    * + masukan tambahan terpisah di luar perhitungan skor SUS.
    */
   function renderSusWidget({ container, core, susSummary, onSubmit, onNotify }) {
@@ -59,7 +59,7 @@
       <article class="card sus-card">
         <div class="sus-head">
           <div>
-            <span class="pill pill-emerald">Instrumen Riset Aktif • Brooke (1996); Adaptasi ID: Sharfina &amp; Santoso (2016)</span>
+            <span class="pill pill-emerald">Instrumen Riset Aktif • All-Positive SUS (Sauro &amp; Lewis, CHI 2011; berbasis Brooke, 1996)</span>
             <h3>Evaluasi Kegunaan Portal (Kuesioner SUS 10 Butir)</h3>
             <p class="muted">Portal ini juga dirancang sebagai rujukan belajar &amp; template proyek mandiri pasca-acara. Skala <strong>1</strong> (Sangat Tidak Setuju) s.d. <strong>5</strong> (Sangat Setuju). Skor SUS dihitung otomatis 0–100 tanpa menyimpan nama atau email.</p>
           </div>
@@ -84,8 +84,8 @@
               <select id="susDeviceInput" class="input">${deviceOptionsHtml}</select>
             </div>
           </div>
-          <div class="sus-neg-alert" role="note">
-            <strong>Perhatikan arah pernyataan:</strong> nomor genap (<strong>#2, #4, #6, #8, #10</strong>) bernada <strong>negatif</strong> — jika menurut Anda portal sudah mudah dan konsisten, pilih skor rendah (1–2) pada nomor genap.
+          <div class="sus-pos-note" role="note">
+            Seluruh 10 pernyataan bernada <strong>positif</strong> (1 = Sangat Tidak Setuju s.d. 5 = Sangat Setuju) mengikuti versi tervalidasi <strong>All-Positive SUS (Sauro &amp; Lewis, 2011)</strong> agar bebas salah klik.
           </div>
           <div class="sus-scale-legend muted">
             <span>1 = Sangat Tidak Setuju</span>

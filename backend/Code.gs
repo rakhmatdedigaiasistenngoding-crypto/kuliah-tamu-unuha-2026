@@ -181,13 +181,14 @@ function getPublicQuestions_() {
   return out;
 }
 
-function computeSusScore_(answers) {
+function computeSusScore_(answers, variant) {
   if (!Array.isArray(answers) || answers.length !== 10) throw new Error('Kuesioner SUS wajib 10 jawaban.');
+  const isStandard = String(variant || 'all-positive').trim().toLowerCase() === 'standard';
   let sum = 0;
   for (let i = 0; i < 10; i++) {
     const n = Number(answers[i]);
     if (isNaN(n) || n < 1 || n > 5 || Math.floor(n) !== n) throw new Error('Jawaban SUS #' + (i + 1) + ' tidak valid.');
-    sum += (i % 2 === 0) ? (n - 1) : (5 - n);
+    sum += (isStandard && i % 2 === 1) ? (5 - n) : (n - 1);
   }
   return Math.round(sum * 2.5 * 10) / 10;
 }
@@ -285,7 +286,7 @@ function handleAsk_(body, lock) {
 }
 
 function handleSusSubmit_(body, lock) {
-  const score = computeSusScore_(body.answers);
+  const score = computeSusScore_(body.answers, body.sus_variant || 'all-positive');
   const role = String(body.role || 'Mahasiswa').trim().slice(0, 60);
   const token = String(body.client_token || '').trim().slice(0, 64);
   const rawDev = String(body.device || '').trim();
