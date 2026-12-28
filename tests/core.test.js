@@ -249,7 +249,7 @@ test('Konfigurasi v1.12: splitHighlightSegments, kamus lengkap 61 istilah, & blu
   assert.ok(Data.SLIDES.filter((s) => Boolean(s.researchFocus)).length >= 5);
 });
 
-test('Konfigurasi v1.14/v3.3: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
+test('Konfigurasi v1.14/v3.4: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const { SearchToolbar } = require('../src/components/searchToolbar.js');
@@ -268,7 +268,7 @@ test('Konfigurasi v1.14/v3.3: SearchToolbar reusable & cache-buster ?v= sinkron 
   assert.ok(assetRefs.length >= 26, `Harus ada >= 26 referensi CSS/JS lokal modular, dapat ${assetRefs.length}`);
   const versions = new Set(assetRefs.map((m) => m[2]));
   assert.equal(versions.size, 1, `Semua CSS/JS lokal harus memakai 1 versi ?v= yang sama, dapat: ${[...versions].join(', ')}`);
-  assert.equal([...versions][0], '?v=3.3');
+  assert.equal([...versions][0], '?v=3.4');
 });
 
 test('v2.0 Smart Research: SUS Brooke (1996) computeSusScore & summarizeSusScores akurat', () => {
@@ -880,6 +880,7 @@ test('v3.3 SUS + masukan di luar SUS: diksi seragam, sanitasi, sitasi ID, device
   assert.ok(mockContainer.innerHTML.includes('Di Luar Perhitungan Skor SUS'));
   assert.ok(mockContainer.innerHTML.includes('name="sus_content_rating"'));
   assert.ok(mockContainer.innerHTML.includes('id="susCommentInput"'));
+  assert.ok(mockContainer.innerHTML.includes('class="sus-qline"') && mockContainer.innerHTML.includes('class="sus-qtext"'));
 
   // 5. backend/Code.gs mendukung 9 kolom Evaluasi_SUS & sanitasi CWE-1236
   const gs = fs.readFileSync(path.join(root, 'backend', 'Code.gs'), 'utf8');

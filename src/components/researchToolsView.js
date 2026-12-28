@@ -35,7 +35,7 @@
 
     const rowsHtml = core.SUS_ITEMS.map((item) => `
       <fieldset class="sus-item-row">
-        <legend><span class="sus-qnum">${item.id}.</span> ${esc(item.text)}</legend>
+        <legend><span class="sus-qline"><span class="sus-qnum">${item.id}.</span><span class="sus-qtext">${esc(item.text)}</span></span></legend>
         <div class="sus-scale" role="radiogroup" aria-label="Skala pernyataan ${item.id}">
           ${[1, 2, 3, 4, 5].map((val) => `
             <label class="sus-radio">
