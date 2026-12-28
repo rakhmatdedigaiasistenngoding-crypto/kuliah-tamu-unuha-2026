@@ -4,7 +4,7 @@
   const APP_CONFIG = Object.freeze({
     // Kosongkan ("") untuk otomatis memakai LocalDemoAdapter (Mode Demo Lokal).
     // Isi dengan URL Web App Google Apps Script setelah deploy backend/Code.gs.
-    APPS_SCRIPT_URL: '',
+    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzxXTkpEATYN7T5G1bOv_MBNK9B4oLsi2bkdEW_bi61LRliDOWgEbiwlLnxoZpK552_lg/exec',
     // Ubah ke true setelah menaruh prompt-asal.png & prompt-pbo.png di assets/ai-compare/
     // agar tidak menimbulkan request 404 di console browser.
     HAS_AI_COMPARE_IMAGES: false,

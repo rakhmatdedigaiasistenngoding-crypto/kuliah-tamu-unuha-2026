@@ -85,7 +85,7 @@ test('filterPublicQuestions mengurutkan berdasarkan order_no operator & ANSWERED
 test('LocalDemoAdapter: other_text Lainnya, order_no operator, & MARK_ANSWERED tanpa ubah nomor', async () => {
   assert.throws(() => new Repo.PortalDataAdapter('x'), /abstrak/);
 
-  const adapter = Repo.createDataAdapter(APP_CONFIG);
+  const adapter = Repo.createDataAdapter({ ...APP_CONFIG, APPS_SCRIPT_URL: '' });
   assert.equal(adapter.modeName, 'local-demo');
 
   // 1. Wajib isi other_text bila memilih "Lainnya"
@@ -249,7 +249,7 @@ test('Konfigurasi v1.12: splitHighlightSegments, kamus lengkap 61 istilah, & blu
   assert.ok(Data.SLIDES.filter((s) => Boolean(s.researchFocus)).length >= 5);
 });
 
-test('Konfigurasi v1.14/v2.9: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
+test('Konfigurasi v1.14/v3.0: SearchToolbar reusable & cache-buster ?v= sinkron di index.html', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const { SearchToolbar } = require('../src/components/searchToolbar.js');
@@ -268,7 +268,7 @@ test('Konfigurasi v1.14/v2.9: SearchToolbar reusable & cache-buster ?v= sinkron 
   assert.ok(assetRefs.length >= 26, `Harus ada >= 26 referensi CSS/JS lokal modular, dapat ${assetRefs.length}`);
   const versions = new Set(assetRefs.map((m) => m[2]));
   assert.equal(versions.size, 1, `Semua CSS/JS lokal harus memakai 1 versi ?v= yang sama, dapat: ${[...versions].join(', ')}`);
-  assert.equal([...versions][0], '?v=2.9');
+  assert.equal([...versions][0], '?v=3.0');
 });
 
 test('v2.0 Smart Research: SUS Brooke (1996) computeSusScore & summarizeSusScores akurat', () => {
@@ -327,7 +327,7 @@ test('v2.0 Smart Research: telemetry p50/p95, CSV CWE-1236, & anonymizer tanpa P
 });
 
 test('v2.0 MeasuredDataAdapter Decorator & config-driven LocalDemoAdapter SUS', async () => {
-  const adapter = Repo.createDataAdapter(APP_CONFIG);
+  const adapter = Repo.createDataAdapter({ ...APP_CONFIG, APPS_SCRIPT_URL: '' });
   assert.ok(adapter instanceof Repo.MeasuredDataAdapter);
   assert.equal(adapter.modeName, 'local-demo');
 
@@ -760,4 +760,12 @@ test('v2.7 Media Cerita: extractYouTubeVideoId, 10 halaman komik Opsi 2A, PDF ri
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(!html.includes('Tahap 3 (Pasca-Finalisasi Materi)'));
   assert.ok(html.includes('id="mediaLiveShowcase"'));
+});
+
+test('v3.0 Live AppsScriptAdapter wiring: APPS_SCRIPT_URL valid & mode apps-script aktif', () => {
+  assert.ok(APP_CONFIG.APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/'));
+  assert.ok(APP_CONFIG.APPS_SCRIPT_URL.endsWith('/exec'));
+  const liveAdapter = Repo.createDataAdapter(APP_CONFIG);
+  assert.ok(liveAdapter instanceof Repo.MeasuredDataAdapter);
+  assert.equal(liveAdapter.modeName, 'apps-script');
 });
